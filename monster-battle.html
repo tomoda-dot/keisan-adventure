@@ -190,6 +190,13 @@
       gap: 6px;
       z-index: 2;
     }
+    .monster-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .monster-name {
       display: inline-block;
       background: #ffebee;
@@ -199,6 +206,25 @@
       padding: 2px 14px;
       font-size: 13px;
       font-weight: 900;
+    }
+    .moves-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff8e1;
+      color: #e65100;
+      border: 2px solid #ffcc80;
+      border-radius: 999px;
+      padding: 2px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      transition: transform 0.12s, background 0.15s, color 0.15s;
+    }
+    .moves-badge.low {
+      background: #ffebee;
+      color: #d50000;
+      border-color: #ef5350;
+      animation: pulseWarn 0.55s infinite alternate;
     }
 
     /* HP表示 */
@@ -362,14 +388,16 @@
       display: flex;
       justify-content: center;
       align-items: stretch;
-      gap: 12px;
+      gap: 8px;
       padding: 4px 0 2px;
     }
     .atk-btn {
       flex: 1;
-      max-width: 170px;
-      min-height: 76px;
-      border-radius: 22px;
+      min-width: 0;
+      max-width: 144px;
+      min-height: 74px;
+      padding: 6px 2px;
+      border-radius: 20px;
       border: 4px solid #fff;
       font-family: inherit;
       font-weight: 900;
@@ -392,11 +420,23 @@
     }
     .atk-btn.val-1:active { box-shadow: 0 1px 0 #1565c0; }
 
+    .atk-btn.val-2 {
+      background: #26a69a;
+      box-shadow: 0 6px 0 #00695c;
+    }
+    .atk-btn.val-2:active { box-shadow: 0 1px 0 #00695c; }
+
     .atk-btn.val-3 {
       background: #ab47bc;
       box-shadow: 0 6px 0 #6a1b9a;
     }
     .atk-btn.val-3:active { box-shadow: 0 1px 0 #6a1b9a; }
+
+    .atk-btn.val-4 {
+      background: #5c6bc0;
+      box-shadow: 0 6px 0 #283593;
+    }
+    .atk-btn.val-4:active { box-shadow: 0 1px 0 #283593; }
 
     .atk-btn.val-5 {
       background: #ff9800;
@@ -410,23 +450,35 @@
     }
     .atk-btn.val-10:active { box-shadow: 0 1px 0 #b71c1c; }
 
+    .atk-btn.val-20 {
+      background: #ec407a;
+      box-shadow: 0 6px 0 #ad1457;
+    }
+    .atk-btn.val-20:active { box-shadow: 0 1px 0 #ad1457; }
+
+    .atk-btn.val-25 {
+      background: #7e57c2;
+      box-shadow: 0 6px 0 #4527a0;
+    }
+    .atk-btn.val-25:active { box-shadow: 0 1px 0 #4527a0; }
+
     .atk-btn.val-minus1 {
       background: #66bb6a;
       box-shadow: 0 6px 0 #2e7d32;
-      max-width: 130px;
     }
     .atk-btn.val-minus1:active { box-shadow: 0 1px 0 #2e7d32; }
 
     .atk-main {
       font-family: 'M PLUS Rounded 1c', sans-serif;
       font-weight: 900;
-      font-size: clamp(26px, 6vw, 34px);
+      font-size: clamp(20px, 5vw, 30px);
       line-height: 1.05;
     }
     .atk-sub {
-      font-size: 11px;
+      font-size: clamp(10px, 2.4vw, 11px);
       font-weight: 800;
       opacity: 0.95;
+      white-space: nowrap;
     }
 
     /* リザルトオーバーレイ */
@@ -551,7 +603,10 @@
 
     <main class="stage" id="stage">
       <div class="monster-header">
-        <span class="monster-name" id="monster-name">ぷにスライム</span>
+        <div class="monster-top-row">
+          <span class="monster-name" id="monster-name">ぷにスライム</span>
+          <span class="moves-badge" id="moves-badge">⚡ あと 5かい</span>
+        </div>
         <div class="hp-display">
           <span class="hp-caption">のこりHP</span>
           <span class="hp-number" id="hp-number">15</span>
@@ -615,30 +670,39 @@
 
     const DIFF_CONFIG = {
       easy: {
-        minHp: 5,
-        maxHp: 20,
+        minHp: 8,
+        maxHp: 25,
+        margin: 2,
         buttons: [
           { val: 1, label: '+1', sub: 'ちょっと', cls: 'val-1' },
-          { val: 5, label: '+5', sub: 'ドン！', cls: 'val-5' }
-        ]
-      },
-      normal: {
-        minHp: 15,
-        maxHp: 50,
-        buttons: [
-          { val: 1, label: '+1', sub: 'ちょっと', cls: 'val-1' },
+          { val: 2, label: '+2', sub: 'ペシッ', cls: 'val-2' },
+          { val: 3, label: '+3', sub: 'バシッ！', cls: 'val-3' },
           { val: 5, label: '+5', sub: 'ドン！', cls: 'val-5' },
           { val: 10, label: '+10', sub: 'ドカン！', cls: 'val-10' }
         ]
       },
+      normal: {
+        minHp: 20,
+        maxHp: 65,
+        margin: 2,
+        buttons: [
+          { val: 1, label: '+1', sub: 'ちょっと', cls: 'val-1' },
+          { val: 3, label: '+3', sub: 'バシッ！', cls: 'val-3' },
+          { val: 5, label: '+5', sub: 'ドン！', cls: 'val-5' },
+          { val: 10, label: '+10', sub: 'ドカン！', cls: 'val-10' },
+          { val: 20, label: '+20', sub: 'ボカン！', cls: 'val-20' }
+        ]
+      },
       hard: {
-        minHp: 30,
+        minHp: 35,
         maxHp: 100,
+        margin: 2,
         buttons: [
           { val: -1, label: '-1', sub: 'もどす', cls: 'val-minus1' },
           { val: 1, label: '+1', sub: 'ちょっと', cls: 'val-1' },
-          { val: 3, label: '+3', sub: 'バシッ！', cls: 'val-3' },
-          { val: 10, label: '+10', sub: 'ドカン！', cls: 'val-10' }
+          { val: 4, label: '+4', sub: 'ビシッ！', cls: 'val-4' },
+          { val: 10, label: '+10', sub: 'ドカン！', cls: 'val-10' },
+          { val: 25, label: '+25', sub: 'メガトン！', cls: 'val-25' }
         ]
       }
     };
@@ -652,6 +716,11 @@
 
     let maxHp = 15;
     let hp = 15;
+    let minMoves = 2;
+    let maxMoves = 4;
+    let movesLeft = 4;
+    let usedMoves = 0;
+    let recentHps = [];
     let score = 0;
     let taps = 0;
     let overCount = 0;
@@ -668,6 +737,7 @@
     const tensHintEl = $('tens-hint');
     const spriteEl = $('monster-sprite');
     const nameEl = $('monster-name');
+    const movesBadgeEl = $('moves-badge');
     const dmgLayerEl = $('dmg-layer');
     const bannerEl = $('status-banner');
     const dockEl = $('attack-dock');
@@ -717,7 +787,7 @@
         playTone(554, 0.09, 'sine', 0.12, 0.05);
         return;
       }
-      const base = val >= 10 ? 220 : val >= 5 ? 320 : val >= 3 ? 380 : 480;
+      const base = val >= 20 ? 170 : val >= 10 ? 220 : val >= 5 ? 320 : val >= 3 ? 380 : 480;
       playTone(base, 0.07, 'square', 0.12);
       playTone(base * 1.4, 0.06, 'triangle', 0.12, 0.02);
     }
@@ -783,6 +853,45 @@
       return `10が ${tens}つ と ${ones}`;
     }
 
+    function calcMinMoves(startHp, buttons, capHp) {
+      if (startHp <= 0) return 0;
+      const limit = Math.max(startHp, capHp);
+      const dist = new Int16Array(limit + 1).fill(-1);
+      const queue = [startHp];
+      dist[startHp] = 0;
+      let head = 0;
+      while (head < queue.length) {
+        const cur = queue[head++];
+        const d = dist[cur];
+        for (const btn of buttons) {
+          const next = cur - btn.val;
+          if (next === 0) return d + 1;
+          if (next > 0 && next <= limit && dist[next] === -1) {
+            dist[next] = d + 1;
+            queue.push(next);
+          }
+        }
+      }
+      return startHp;
+    }
+
+    function pickUniqueHp(cfg) {
+      const candidates = [];
+      for (let v = cfg.minHp; v <= cfg.maxHp; v++) {
+        if (!recentHps.includes(v)) candidates.push(v);
+      }
+      if (candidates.length === 0) {
+        const lastHp = recentHps[recentHps.length - 1];
+        recentHps = lastHp !== undefined ? [lastHp] : [];
+        for (let v = cfg.minHp; v <= cfg.maxHp; v++) {
+          if (v !== lastHp) candidates.push(v);
+        }
+      }
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      recentHps.push(chosen);
+      return chosen;
+    }
+
     function updateHpUI() {
       hpNumEl.textContent = hp;
       hpNumEl.classList.toggle('zero', hp === 0);
@@ -790,6 +899,8 @@
       hpBarEl.style.width = pct + '%';
       hpBarEl.classList.toggle('low', pct <= 30);
       tensHintEl.textContent = formatTensHint(hp);
+      movesBadgeEl.textContent = hp === 0 ? '✨ クリア！' : `⚡ あと ${movesLeft}かい`;
+      movesBadgeEl.classList.toggle('low', hp > 0 && movesLeft <= 2);
     }
 
     function updateHud() {
@@ -809,7 +920,10 @@
     function renderButtons() {
       const cfg = DIFF_CONFIG[diff];
       dockEl.innerHTML = '';
+      const seenVals = new Set();
       cfg.buttons.forEach(btn => {
+        if (seenVals.has(btn.val)) return;
+        seenVals.add(btn.val);
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'atk-btn ' + btn.cls;
@@ -832,8 +946,12 @@
 
     function nextMonster() {
       const cfg = DIFF_CONFIG[diff];
-      maxHp = cfg.minHp + Math.floor(Math.random() * (cfg.maxHp - cfg.minHp + 1));
+      maxHp = pickUniqueHp(cfg);
       hp = maxHp;
+      minMoves = calcMinMoves(hp, cfg.buttons, maxHp);
+      maxMoves = minMoves + cfg.margin;
+      movesLeft = maxMoves;
+      usedMoves = 0;
 
       let nextIdx;
       do {
@@ -877,22 +995,43 @@
       overlayEl.classList.add('show');
     }
 
+    function handleOutOfMoves() {
+      overCount++;
+      hp = maxHp;
+      movesLeft = maxMoves;
+      usedMoves = 0;
+      playOverSfx();
+      showBanner('💦 かいすうぎれ！おおきいかずを つかおう', 'over');
+      spawnDamagePop('ぜんかいふく!', true);
+      updateHpUI();
+    }
+
     function onAttack(val) {
       if (locked) return;
       startTimerIfNeeded();
-      taps++;
+      const cfg = DIFF_CONFIG[diff];
 
       if (val < 0) {
         // -1（微調整ボタン）：残りHPを1戻す
         if (hp < maxHp) {
+          taps++;
+          movesLeft--;
+          usedMoves++;
           hp = Math.min(maxHp, hp + 1);
           playHitSfx(-1);
           spawnDamagePop('+1 もどす', true);
-          updateHpUI();
+          if (movesLeft <= 0) {
+            handleOutOfMoves();
+          } else {
+            updateHpUI();
+          }
         }
         return;
       }
 
+      taps++;
+      movesLeft--;
+      usedMoves++;
       hp -= val;
       playHitSfx(val);
       spawnDamagePop('-' + val);
@@ -915,7 +1054,9 @@
         locked = true;
         updateHpUI();
         score++;
-        const earned = diff === 'easy' ? 3 : diff === 'normal' ? 5 : 8;
+        const baseEarned = diff === 'easy' ? 3 : diff === 'normal' ? 5 : 8;
+        const isPerfect = usedMoves <= minMoves;
+        const earned = baseEarned + (isPerfect ? 2 : 0);
         addAdventureCoins(earned, 1);
         if (playMode === 'time' && score > getBest()) {
           setBest(score);
@@ -923,21 +1064,28 @@
         updateHud();
         playWinSfx();
         spawnConfetti();
-        showBanner(`✨ ぴったり撃破！ 🪙+${earned}`, 'win');
+        showBanner(
+          isPerfect ? `🌟 パーフェクト！ 🪙+${earned}` : `✨ ぴったり撃破！ 🪙+${earned}`,
+          'win'
+        );
         spriteEl.classList.add('defeated');
         setTimeout(() => {
           if (playMode === 'time' && timeLeft <= 0) return;
           nextMonster();
         }, 580);
       } else if (hp < 0) {
-        // やりすぎ（オーバーダメージ）→少し回復して調整し直す
+        // やりすぎ（オーバーダメージ）→少し回復して調整し直す（残り回数も詰まないように再計算）
         overCount++;
         const rebound = Math.abs(hp) + (diff === 'easy' ? 3 : diff === 'normal' ? 5 : 7);
         hp = Math.min(maxHp, rebound);
+        movesLeft = calcMinMoves(hp, cfg.buttons, maxHp) + cfg.margin;
         playOverSfx();
         showBanner('💦 やりすぎ！かいふく', 'over');
         spawnDamagePop('かいふく!', true);
         updateHpUI();
+      } else if (movesLeft <= 0) {
+        // 回数切れ → 全回復してやり直し（+1連打防止）
+        handleOutOfMoves();
       } else {
         updateHpUI();
       }
@@ -951,6 +1099,7 @@
       score = 0;
       taps = 0;
       overCount = 0;
+      recentHps = [];
       overlayEl.classList.remove('show');
       renderButtons();
       updateHud();
