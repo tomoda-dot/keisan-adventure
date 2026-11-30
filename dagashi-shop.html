@@ -12,7 +12,7 @@
       --pri: #ec407a;
       --pri-dark: #ad1457;
       --bg: #fce4ec;
-      --text: #263238;
+      --text: #5d4752;
     }
     * {
       box-sizing: border-box;
@@ -34,10 +34,10 @@
       height: 100dvh;
       max-width: 780px;
       margin: 0 auto;
-      padding: 0 14px 12px;
+      padding: 0 12px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     /* 単色メインバー */
@@ -47,8 +47,8 @@
       justify-content: space-between;
       gap: 8px;
       flex-shrink: 0;
-      margin: 0 -14px;
-      padding: 10px 14px;
+      margin: 0 -12px;
+      padding: 9px 14px;
       background: var(--pri);
       box-shadow: 0 3px 0 var(--pri-dark);
     }
@@ -56,7 +56,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
       border: 2px solid #fff;
       background: #fff;
@@ -89,13 +89,13 @@
     .chip-group {
       display: flex;
       gap: 4px;
-      background: rgba(255,255,255,0.8);
-      padding: 4px;
+      background: rgba(255,255,255,0.85);
+      padding: 3px 4px;
       border-radius: 999px;
       border: 2px solid #f48fb1;
     }
     .mode-chip {
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 999px;
       border: none;
       background: transparent;
@@ -111,18 +111,38 @@
       box-shadow: 0 2px 0 var(--pri-dark);
     }
 
-    /* お客さん & お買い物リスト */
+    /* お店屋さんカウンター（お客さんカード） */
     .customer-card {
       flex-shrink: 0;
-      background: #fff;
-      border-radius: 20px;
+      background: linear-gradient(180deg, #fffdf9 0%, #fff4f8 100%);
+      border-radius: 22px;
       border: 3px solid #f48fb1;
-      padding: 10px 12px;
-      box-shadow: 0 4px 0 #f48fb1;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 8px;
     }
+    /* ストライプのひさし（オーニング） */
+    .shop-awning {
+      height: 16px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #ff8fb8 0px,
+        #ff8fb8 22px,
+        #fff7fa 22px,
+        #fff7fa 44px
+      );
+      border-bottom: 3px solid #f48fb1;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .shop-body {
+      padding: 8px 12px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
     .cust-top {
       display: flex;
       align-items: center;
@@ -133,158 +153,362 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      min-width: 0;
     }
-    .cust-face {
-      font-size: 32px;
+    .cust-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff0f6;
+      border: 2.5px solid #ffb3d1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
       line-height: 1;
+      flex-shrink: 0;
+      animation: custBob 2.2s ease-in-out infinite;
     }
-    .cust-msg {
-      font-size: clamp(13px, 3vw, 15px);
+    @keyframes custBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-3px) rotate(2deg); }
+    }
+    .cust-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid #ffb3d1;
+      border-radius: 14px;
+      padding: 5px 11px;
+      font-size: clamp(12px, 3vw, 14px);
       font-weight: 900;
       color: #880e4f;
+      box-shadow: 0 2px 0 rgba(255, 143, 184, 0.22);
+    }
+    .cust-bubble::before {
+      content: '';
+      position: absolute;
+      left: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 6px 7px 6px 0;
+      border-style: solid;
+      border-color: transparent #ffb3d1 transparent transparent;
+    }
+    .cust-bubble::after {
+      content: '';
+      position: absolute;
+      left: -4px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 5px 6px 5px 0;
+      border-style: solid;
+      border-color: transparent #ffffff transparent transparent;
     }
     .score-pill {
-      background: #fce4ec;
-      border: 2px solid #f48fb1;
+      background: linear-gradient(180deg, #fff9db 0%, #ffecb3 100%);
+      border: 2px solid #ffca28;
       border-radius: 999px;
       padding: 3px 10px;
       font-size: 12px;
       font-weight: 900;
-      color: #ad1457;
+      color: #bf360c;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
+    /* お買い物＆だしたお金 棚 */
     .items-and-pay {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: 1.55fr 1fr;
       gap: 8px;
       align-items: stretch;
     }
     .snack-box {
-      background: #fff8f9;
-      border: 2px dashed #f8bbd0;
-      border-radius: 14px;
-      padding: 6px 10px;
+      background: linear-gradient(180deg, #fffaf2 0%, #fff0e6 100%);
+      border: 2.5px solid #ffcc80;
+      border-radius: 16px;
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
+      box-shadow: inset 0 -3px 0 rgba(255, 183, 77, 0.25);
     }
     .snack-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
+      justify-content: center;
+    }
+    .snack-plus {
+      font-size: 15px;
+      font-weight: 900;
+      color: #f06292;
+    }
+    .snack-item-card {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 2px solid #ffab91;
+      border-radius: 12px;
+      padding: 4px 8px;
+      box-shadow: 0 2px 0 rgba(255, 138, 101, 0.25);
+    }
+    .snack-emoji {
+      font-size: clamp(24px, 5.5vw, 30px);
+      line-height: 1;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+    }
+    .snack-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .snack-name {
+      font-size: 10px;
+      font-weight: 800;
+      color: #795548;
+    }
+    .snack-price-tag {
+      display: inline-block;
+      background: #fff3e0;
+      color: #d84315;
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-size: 13px;
+      font-weight: 900;
+      margin-top: 1px;
     }
     .snack-total-row {
       display: flex;
-      align-items: baseline;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: center;
       gap: 6px;
-      border-top: 1.5px dashed #f8bbd0;
-      padding-top: 4px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      padding: 2px 10px;
+      border: 1.5px dashed #f48fb1;
     }
     .snack-total-lbl {
       font-size: 11px;
       font-weight: 800;
-      color: #880e4f;
+      color: #ad1457;
     }
     .snack-total-val {
-      font-size: clamp(16px, 3.8vw, 20px);
+      font-size: clamp(15px, 3.6vw, 19px);
       font-weight: 900;
       color: #c2185b;
     }
-    .snack-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: #fff;
-      border: 2px solid #f48fb1;
-      border-radius: 10px;
-      padding: 3px 8px;
-      font-size: 12px;
-      font-weight: 900;
-      color: #37474f;
-    }
+
+    /* おきゃくさんが だしたお金（ビジュアル硬貨・お札） */
     .pay-box {
-      background: #fff3e0;
-      border: 2px solid #ffb74d;
-      border-radius: 14px;
+      background: linear-gradient(180deg, #fffde7 0%, #fff3e0 100%);
+      border: 2.5px solid #ffb74d;
+      border-radius: 16px;
       padding: 6px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       text-align: center;
+      box-shadow: inset 0 -3px 0 rgba(255, 167, 38, 0.2);
     }
-    .pay-lbl { font-size: 10px; font-weight: 800; color: #e65100; }
+    .pay-lbl {
+      font-size: 10px;
+      font-weight: 900;
+      color: #e65100;
+    }
+    .pay-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .pay-coin-big {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      position: relative;
+      box-shadow: 0 3px 0 #64748b, inset 0 2px 4px rgba(255,255,255,0.8);
+    }
+    .pay-coin-big.c100 {
+      background: radial-gradient(circle at 30% 30%, #ffffff, #cbd5e1);
+      border: 3px solid #64748b;
+      color: #0f172a;
+    }
+    .pay-coin-big.c500 {
+      background: radial-gradient(circle at 30% 30%, #fef08a, #d97706);
+      border: 3px solid #b45309;
+      color: #fff;
+      text-shadow: 0 1px 0 #78350f;
+      box-shadow: 0 3px 0 #92400e, inset 0 2px 4px rgba(255,255,255,0.6);
+    }
+    .pay-bill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #e0f2fe 100%);
+      border: 2.5px solid #0284c7;
+      color: #0369a1;
+      font-weight: 900;
+      font-size: 15px;
+      box-shadow: 0 3px 0 #0369a1;
+      position: relative;
+      letter-spacing: 0.02em;
+    }
     .pay-val {
       font-family: 'M PLUS Rounded 1c', sans-serif;
       font-weight: 900;
-      font-size: clamp(18px, 4.2vw, 24px);
+      font-size: clamp(16px, 3.8vw, 20px);
       color: #bf360c;
+    }
+
+    /* 見える化ゲージ（おかいもの ＋ おつり ＝ だしたお金） */
+    .visual-meter-wrap {
+      background: #ffffff;
+      border: 2px solid #ffe082;
+      border-radius: 14px;
+      padding: 6px 10px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
     .calc-guide {
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
+      justify-content: space-between;
       gap: 6px;
-      background: #fff9db;
-      border: 2px solid #ffe082;
-      border-radius: 12px;
-      padding: 5px 10px;
-      font-size: clamp(12px, 3vw, 14px);
+      font-size: clamp(11px, 2.8vw, 13px);
       font-weight: 900;
       color: #5d4037;
     }
-    .calc-guide .cg-pay { color: #bf360c; }
-    .calc-guide .cg-item { color: #c2185b; }
-    .calc-guide .cg-ans { color: #2e7d32; }
+    .calc-formula {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .cg-pay { color: #bf360c; }
+    .cg-item { color: #c2185b; }
+    .cg-ans { color: #2e7d32; }
+    .cg-hint-pill {
+      font-size: 11px;
+      font-weight: 900;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      white-space: nowrap;
+    }
+    .cg-hint-pill.over {
+      background: #ffebee;
+      color: #d32f2f;
+    }
+    .cg-hint-pill.perfect {
+      background: #fff8e1;
+      color: #ef6c00;
+    }
 
-    /* レジトレイ */
+    .meter-track {
+      width: 100%;
+      height: 18px;
+      background: #f5f5f5;
+      border-radius: 999px;
+      border: 2px solid #e0e0e0;
+      overflow: hidden;
+      display: flex;
+      position: relative;
+    }
+    .meter-item {
+      height: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #f48fb1,
+        #f48fb1 8px,
+        #f8bbd0 8px,
+        #f8bbd0 16px
+      );
+      transition: width 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      color: #880e4f;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .meter-change {
+      height: 100%;
+      background: linear-gradient(90deg, #66bb6a 0%, #43a047 100%);
+      transition: width 0.2s ease, background 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      color: #ffffff;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .meter-change.over {
+      background: linear-gradient(90deg, #ff7043 0%, #e53935 100%);
+    }
+    .meter-change.perfect {
+      background: linear-gradient(90deg, #ffca28 0%, #66bb6a 100%);
+    }
+
+    /* おつりトレイ（お店のカルトンマット風） */
     .tray-card {
       flex: 1;
       min-height: 0;
-      background: #fff;
+      background: linear-gradient(180deg, #f0fbff 0%, #e1f5fe 100%);
       border-radius: 22px;
-      border: 4px solid #f48fb1;
-      box-shadow: 0 6px 0 #ec407a;
-      padding: 10px 12px;
+      border: 4px solid #81d4fa;
+      padding: 8px 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      position: relative;
     }
     .tray-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      border-bottom: 2px dashed #fce4ec;
-      padding-bottom: 6px;
+      border-bottom: 2px dashed rgba(3, 169, 244, 0.28);
+      padding-bottom: 5px;
     }
     .tray-total-wrap {
       display: flex;
       align-items: baseline;
       gap: 6px;
     }
-    .tray-lbl { font-size: 12px; font-weight: 800; color: #607d8b; }
+    .tray-lbl { font-size: 12px; font-weight: 900; color: #0277bd; }
     .tray-total {
       font-family: 'M PLUS Rounded 1c', sans-serif;
       font-weight: 900;
-      font-size: clamp(24px, 5.5vw, 32px);
+      font-size: clamp(22px, 5.2vw, 30px);
       color: #ad1457;
     }
     .clear-btn {
       padding: 5px 11px;
       border-radius: 999px;
-      border: 2px solid #cfd8dc;
-      background: #eceff1;
-      color: #455a64;
+      border: 2px solid #b3e5fc;
+      background: #ffffff;
+      color: #0277bd;
       font-family: inherit;
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 2px 0 rgba(2, 119, 189, 0.15);
     }
     .clear-btn:active { transform: translateY(2px); }
 
@@ -295,8 +519,13 @@
       flex-wrap: wrap;
       align-content: flex-start;
       gap: 8px;
-      padding: 6px 2px;
+      padding: 8px 6px;
       overflow-y: auto;
+      background: radial-gradient(rgba(3, 169, 244, 0.12) 2px, transparent 2px);
+      background-size: 16px 16px;
+      border-radius: 14px;
+      border: 2px solid rgba(129, 212, 250, 0.7);
+      box-shadow: inset 0 3px 8px rgba(2, 119, 189, 0.1);
     }
     .tray-empty {
       width: 100%;
@@ -304,14 +533,15 @@
       margin: auto;
       font-size: 13px;
       font-weight: 800;
-      color: #90a4ae;
+      color: #0288d1;
+      opacity: 0.75;
     }
 
     .feedback-bar {
       text-align: center;
       font-size: 13px;
       font-weight: 900;
-      min-height: 20px;
+      min-height: 19px;
       color: #2e7d32;
     }
     .feedback-bar.bad { color: #e53935; }
@@ -324,49 +554,55 @@
       justify-content: center;
       font-family: 'M PLUS Rounded 1c', sans-serif;
       font-weight: 900;
-      font-weight: 900;
       cursor: pointer;
       position: relative;
       transition: transform 0.08s;
       flex-shrink: 0;
     }
-    .coin-el:active { transform: scale(0.92); }
+    .coin-el:active { transform: scale(0.9); }
+    .coin-el.pop-in {
+      animation: coinPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes coinPop {
+      0% { transform: scale(0.4) translateY(12px); opacity: 0.3; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
     .coin-1 {
-      width: 40px; height: 40px; font-size: 14px;
-      background: radial-gradient(circle at 30% 30%, #f8fafc, #cbd5e1);
+      width: 42px; height: 42px; font-size: 14px;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #cbd5e1);
       border: 3px solid #94a3b8; color: #475569;
-      box-shadow: 0 3px 0 #64748b;
+      box-shadow: 0 3px 0 #64748b, inset 0 2px 3px rgba(255,255,255,0.8);
     }
     .coin-5 {
-      width: 44px; height: 44px; font-size: 14px;
+      width: 45px; height: 45px; font-size: 14px;
       background: radial-gradient(circle at 30% 30%, #fef08a, #eab308);
       border: 3px solid #ca8a04; color: #713f12;
-      box-shadow: 0 3px 0 #a16207;
+      box-shadow: 0 3px 0 #a16207, inset 0 2px 3px rgba(255,255,255,0.7);
     }
     .coin-10 {
-      width: 46px; height: 46px; font-size: 15px;
+      width: 48px; height: 48px; font-size: 15px;
       background: radial-gradient(circle at 30% 30%, #fdba74, #c2410c);
       border: 3px solid #9a3412; color: #fff;
-      box-shadow: 0 3px 0 #7c2d12;
+      box-shadow: 0 3px 0 #7c2d12, inset 0 2px 3px rgba(255,255,255,0.45);
     }
     .coin-50 {
-      width: 43px; height: 43px; font-size: 14px;
-      background: radial-gradient(circle at 30% 30%, #f1f5f9, #94a3b8);
+      width: 45px; height: 45px; font-size: 14px;
+      background: radial-gradient(circle at 30% 30%, #f8fafc, #94a3b8);
       border: 3px solid #64748b; color: #1e293b;
-      box-shadow: 0 3px 0 #475569;
+      box-shadow: 0 3px 0 #475569, inset 0 2px 3px rgba(255,255,255,0.8);
     }
     .coin-100 {
-      width: 48px; height: 48px; font-size: 14px;
+      width: 50px; height: 50px; font-size: 14px;
       background: radial-gradient(circle at 30% 30%, #ffffff, #cbd5e1);
       border: 3px solid #64748b; color: #0f172a;
-      box-shadow: 0 3px 0 #475569;
+      box-shadow: 0 3px 0 #475569, inset 0 2px 4px rgba(255,255,255,0.9);
     }
     .coin-500 {
-      width: 52px; height: 52px; font-size: 15px;
+      width: 54px; height: 54px; font-size: 15px;
       background: radial-gradient(circle at 30% 30%, #fde68a, #d97706);
       border: 3px solid #b45309; color: #fff;
       text-shadow: 0 1px 0 #78350f;
-      box-shadow: 0 3px 0 #92400e;
+      box-shadow: 0 3px 0 #92400e, inset 0 2px 4px rgba(255,255,255,0.6);
     }
     /* 5円・50円の穴表現 */
     .coin-5::after, .coin-50::after {
@@ -375,56 +611,62 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.45);
-      border: 1px solid rgba(0,0,0,0.15);
+      background: rgba(255,255,255,0.55);
+      border: 1px solid rgba(0,0,0,0.18);
       top: 4px;
       right: 4px;
       pointer-events: none;
     }
 
-    /* 下部コイン選択＆決定ボタン */
+    /* 下部コイン選択（レジ引き出し風）＆決定ボタン */
     .dock {
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
     .coin-palette {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      background: #fff;
+      gap: 10px;
+      background: linear-gradient(180deg, #fffdf9 0%, #fff0f6 100%);
       border: 3px solid #f48fb1;
       border-radius: 18px;
-      padding: 8px 10px;
+      padding: 7px 10px;
+      box-shadow: inset 0 3px 6px rgba(244, 143, 177, 0.18);
     }
     .palette-item {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      background: transparent;
-      border: none;
+      gap: 3px;
+      background: #ffffff;
+      border: 2px solid #fce4ec;
+      border-radius: 14px;
+      padding: 5px 8px 4px;
       cursor: pointer;
       font-family: inherit;
+      box-shadow: 0 2px 0 rgba(236, 64, 122, 0.14);
+      transition: transform 0.08s;
     }
+    .palette-item:active { transform: translateY(2px); }
     .palette-count {
       font-size: 11px;
-      font-weight: 800;
-      color: #607d8b;
+      font-weight: 900;
+      color: #880e4f;
     }
 
     .submit-btn {
       width: 100%;
-      padding: 13px;
+      padding: 12px;
       border-radius: 20px;
       border: 4px solid #fff;
       background: linear-gradient(180deg, #ff7043 0%, #e64a19 100%);
       color: #fff;
       font-family: 'M PLUS Rounded 1c', sans-serif;
       font-weight: 900;
-      font-size: clamp(20px, 5vw, 25px);
+      font-size: clamp(19px, 4.8vw, 24px);
       text-shadow: 0 2px 0 #bf360c;
       cursor: pointer;
       box-shadow: 0 6px 0 #bf360c;
@@ -471,35 +713,52 @@
     </div>
 
     <section class="customer-card">
-      <div class="cust-top">
-        <div class="cust-who">
-          <div class="cust-face" id="cust-face">🧒</div>
-          <div class="cust-msg" id="cust-msg">これ ください！ おつりは いくらかな？</div>
+      <div class="shop-awning"></div>
+      <div class="shop-body">
+        <div class="cust-top">
+          <div class="cust-who">
+            <div class="cust-avatar" id="cust-face">🧒</div>
+            <div class="cust-bubble" id="cust-msg">これ ください！ おつりは いくらかな？</div>
+          </div>
+          <div class="score-pill" id="hud-score">⭐ 0にん</div>
         </div>
-        <div class="score-pill" id="hud-score">0にん</div>
-      </div>
-      <div class="items-and-pay">
-        <div class="snack-box">
-          <div class="snack-list" id="snack-list"></div>
-          <div class="snack-total-row">
-            <span class="snack-total-lbl">ぜんぶで</span>
-            <span class="snack-total-val" id="item-total-val">40円</span>
+
+        <div class="items-and-pay">
+          <div class="snack-box">
+            <div class="snack-list" id="snack-list"></div>
+            <div class="snack-total-row">
+              <span class="snack-total-lbl">🛍️ ぜんぶで</span>
+              <span class="snack-total-val" id="item-total-val">40円</span>
+            </div>
+          </div>
+          <div class="pay-box">
+            <div class="pay-lbl">おきゃくさんが だしたお金</div>
+            <div class="pay-visual" id="pay-visual">
+              <div class="pay-coin-big c100">100</div>
+              <div class="pay-val" id="pay-val">100円</div>
+            </div>
           </div>
         </div>
-        <div class="pay-box">
-          <div class="pay-lbl">おきゃくさんが だしたお金</div>
-          <div class="pay-val" id="pay-val">100円</div>
+
+        <div class="visual-meter-wrap">
+          <div class="calc-guide">
+            <div class="calc-formula" id="calc-guide">
+              <span class="cg-pay">100円</span> − <span class="cg-item">40円</span> ＝ <span class="cg-ans">おつり ？円</span>
+            </div>
+            <span class="cg-hint-pill" id="meter-status">あと どれくらい？</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-item" id="meter-item" style="width: 40%;">40円</div>
+            <div class="meter-change" id="meter-change" style="width: 0%;"></div>
+          </div>
         </div>
-      </div>
-      <div class="calc-guide" id="calc-guide">
-        <span class="cg-pay">100円</span> − <span class="cg-item">40円</span> ＝ <span class="cg-ans">おつり ？円</span>
       </div>
     </section>
 
     <main class="tray-card">
       <div class="tray-head">
         <div class="tray-total-wrap">
-          <span class="tray-lbl">おつりトレイ：</span>
+          <span class="tray-lbl">💰 おつりトレイ：</span>
           <span class="tray-total" id="tray-total">0円</span>
         </div>
         <button class="clear-btn" id="clear-btn" type="button">↺ ぜんぶもどす</button>
@@ -563,8 +822,11 @@
     const hudScoreEl = $('hud-score');
     const snackListEl = $('snack-list');
     const itemTotalValEl = $('item-total-val');
-    const payValEl = $('pay-val');
+    const payVisualEl = $('pay-visual');
     const calcGuideEl = $('calc-guide');
+    const meterStatusEl = $('meter-status');
+    const meterItemEl = $('meter-item');
+    const meterChangeEl = $('meter-change');
     const trayTotalEl = $('tray-total');
     const trayCoinsEl = $('tray-coins');
     const feedbackEl = $('feedback-bar');
@@ -653,6 +915,45 @@
       }
     }
 
+    function renderPayVisual(amount) {
+      if (amount === 1000) {
+        payVisualEl.innerHTML = `<div class="pay-bill">💴 1000円</div>`;
+      } else if (amount === 500) {
+        payVisualEl.innerHTML = `<div class="pay-coin-big c500">500</div><div class="pay-val">500円</div>`;
+      } else {
+        payVisualEl.innerHTML = `<div class="pay-coin-big c100">100</div><div class="pay-val">${amount}円</div>`;
+      }
+    }
+
+    function updateVisualMeter(traySum) {
+      const itemPct = (itemTotal / paidAmount) * 100;
+      const changePct = Math.min(100 - itemPct, (traySum / paidAmount) * 100);
+      const totalWithTray = itemTotal + traySum;
+
+      meterItemEl.style.width = itemPct + '%';
+      meterItemEl.textContent = itemPct >= 18 ? `${itemTotal}円` : '';
+
+      meterChangeEl.style.width = Math.max(0, changePct) + '%';
+      meterChangeEl.textContent = traySum > 0 && changePct >= 14 ? `+${traySum}円` : '';
+
+      meterChangeEl.classList.remove('over', 'perfect');
+      meterStatusEl.classList.remove('over', 'perfect');
+
+      if (totalWithTray > paidAmount) {
+        meterChangeEl.classList.add('over');
+        meterStatusEl.classList.add('over');
+        meterStatusEl.textContent = '💦 おおすぎ！';
+      } else if (totalWithTray === paidAmount) {
+        meterChangeEl.classList.add('perfect');
+        meterStatusEl.classList.add('perfect');
+        meterStatusEl.textContent = '✨ ぴったり！';
+      } else if (traySum === 0) {
+        meterStatusEl.textContent = 'ゲージを いっぱいに！';
+      } else {
+        meterStatusEl.textContent = `いま あわせて ${totalWithTray}円`;
+      }
+    }
+
     function newProblem() {
       locked = false;
       trayCoins = [];
@@ -710,11 +1011,19 @@
       lastItemTotal = itemTotal;
       expectedChange = paidAmount - itemTotal;
 
-      snackListEl.innerHTML = chosen.map(s =>
-        `<span class="snack-chip">${s.emoji} ${s.name} <b>${s.price}円</b></span>`
-      ).join('');
+      snackListEl.innerHTML = chosen.map((s, i) => `
+        ${i > 0 ? '<span class="snack-plus">＋</span>' : ''}
+        <div class="snack-item-card">
+          <span class="snack-emoji">${s.emoji}</span>
+          <div class="snack-meta">
+            <span class="snack-name">${s.name}</span>
+            <span class="snack-price-tag">${s.price}円</span>
+          </div>
+        </div>
+      `).join('');
+
       itemTotalValEl.textContent = itemTotal + '円';
-      payValEl.textContent = paidAmount + '円';
+      renderPayVisual(paidAmount);
       calcGuideEl.innerHTML = `<span class="cg-pay">${paidAmount}円</span> − <span class="cg-item">${itemTotal}円</span> ＝ <span class="cg-ans">おつり ？円</span>`;
 
       renderPalette();
@@ -738,9 +1047,10 @@
       });
     }
 
-    function renderTray() {
+    function renderTray(animateLast = false) {
       const sum = trayCoins.reduce((s, v) => s + v, 0);
       trayTotalEl.textContent = sum + '円';
+      updateVisualMeter(sum);
 
       if (trayCoins.length === 0) {
         trayCoinsEl.innerHTML = '<div class="tray-empty">したの お金を タップして ならべよう！</div>';
@@ -748,7 +1058,8 @@
         trayCoinsEl.innerHTML = '';
         trayCoins.forEach((val, idx) => {
           const c = document.createElement('div');
-          c.className = `coin-el coin-${val}`;
+          const isLast = animateLast && idx === trayCoins.length - 1;
+          c.className = `coin-el coin-${val}` + (isLast ? ' pop-in' : '');
           c.textContent = val;
           c.title = 'タップでもどす';
           c.addEventListener('click', () => removeCoin(idx));
@@ -763,7 +1074,7 @@
       trayCoins.push(val);
       playCoinSfx(val);
       feedbackEl.textContent = '';
-      renderTray();
+      renderTray(true);
     }
 
     function removeCoin(idx) {
@@ -771,7 +1082,7 @@
       trayCoins.splice(idx, 1);
       playTone(440, 0.06, 'sine', 0.1);
       feedbackEl.textContent = '';
-      renderTray();
+      renderTray(false);
     }
 
     $('clear-btn').addEventListener('click', () => {
@@ -779,7 +1090,7 @@
       trayCoins = [];
       playTone(360, 0.07, 'sine', 0.1);
       feedbackEl.textContent = '';
-      renderTray();
+      renderTray(false);
     });
 
     $('submit-btn').addEventListener('click', () => {
@@ -788,7 +1099,7 @@
       if (sum === expectedChange) {
         locked = true;
         score++;
-        hudScoreEl.textContent = score + 'にん';
+        hudScoreEl.textContent = '⭐ ' + score + 'にん';
         const earned = diff === 'easy' ? 3 : diff === 'normal' ? 5 : 8;
         addAdventureCoins(earned, 1);
 
