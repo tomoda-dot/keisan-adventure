@@ -659,7 +659,30 @@
       renderCharSelect();
     });
 
-    function showGamesScreen() {
+    function updateUrlHash(hash) {
+      try {
+        if (hash) {
+          if (location.hash !== hash) {
+            history.pushState({ screen: hash.slice(1) }, '', hash);
+          }
+        } else if (location.hash) {
+          history.pushState({ screen: 'char' }, '', location.pathname + location.search);
+        }
+      } catch (e) {
+        if (hash) {
+          if (location.hash !== hash) location.hash = hash;
+        } else if (location.hash) {
+          location.hash = '#char';
+        }
+      }
+    }
+
+    function showGamesScreen(opts) {
+      const { updateHistory = true, scroll = true } = opts || {};
+      if (window.getSelectedCharId) {
+        const saved = window.getSelectedCharId();
+        if (saved && chars[saved]) selectedCharId = saved;
+      }
       if (window.setSelectedCharId) window.setSelectedCharId(selectedCharId);
       const sel = chars[selectedCharId];
       if (sel) {
@@ -668,24 +691,27 @@
       }
       screenCharEl.classList.add('hidden');
       screenGamesEl.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (updateHistory) updateUrlHash('#games');
+      if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function showCharScreen() {
+    function showCharScreen(opts) {
+      const { updateHistory = true, scroll = true } = opts || {};
       renderCharSelect();
       screenGamesEl.classList.add('hidden');
       screenCharEl.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (updateHistory) updateUrlHash('');
+      if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     goGamesBtnEl.addEventListener('click', () => {
       playSelectTone();
-      showGamesScreen();
+      showGamesScreen({ updateHistory: true, scroll: true });
     });
 
     changeCharBtnEl.addEventListener('click', () => {
       playSelectTone();
-      showCharScreen();
+      showCharScreen({ updateHistory: true, scroll: true });
     });
 
     // アプリカード描画
@@ -714,19 +740,62 @@
     }).join('');
 
     // 共通セーブデータがあればステータス表示
-    try {
-      const raw = localStorage.getItem('KEISAN_ADVENTURE_SAVE_V1');
-      if (raw) {
-        const st = JSON.parse(raw);
-        document.getElementById('st-coins').textContent = '🪙 ' + (st.coins || 0);
-        document.getElementById('st-stars').textContent = '⭐ ' + (st.stars || 0);
-        document.getElementById('st-solved').textContent = '🎯 ' + (st.totalSolved || 0) + 'もん';
-        document.getElementById('portal-stats').style.display = 'inline-flex';
-      }
-    } catch (e) { }
+    function updatePortalStats() {
+      try {
+        const raw = localStorage.getItem('KEISAN_ADVENTURE_SAVE_V1');
+        if (raw) {
+          const st = JSON.parse(raw);
+          document.getElementById('st-coins').textContent = '🪙 ' + (st.coins || 0);
+          document.getElementById('st-stars').textContent = '⭐ ' + (st.stars || 0);
+          document.getElementById('st-solved').textContent = '🎯 ' + (st.totalSolved || 0) + 'もん';
+          document.getElementById('portal-stats').style.display = 'inline-flex';
+        }
+      } catch (e) { }
+    }
 
-    // 初期表示：まずステップ1（キャラ選択）を表示
-    renderCharSelect();
+    function syncScreenFromHash() {
+      if (location.hash === '#games') {
+        showGamesScreen({ updateHistory: false, scroll: false });
+      } else {
+        showCharScreen({ updateHistory: false, scroll: false });
+      }
+    }
+
+    window.addEventListener('popstate', () => {
+      syncScreenFromHash();
+      updatePortalStats();
+    });
+    window.addEventListener('hashchange', () => {
+      syncScreenFromHash();
+      updatePortalStats();
+    });
+    window.addEventListener('pageshow', () => {
+      syncScreenFromHash();
+      updatePortalStats();
+    });
+
+    // 初期表示：#games ハッシュまたはゲームページからの戻りならゲーム選択画面を表示
+    updatePortalStats();
+    const cameFromGame = (() => {
+      try {
+        if (!document.referrer) return false;
+        const ref = new URL(document.referrer);
+        return ref.origin === location.origin && !ref.pathname.endsWith('/index.html') && !ref.pathname.endsWith('/');
+      } catch (e) {
+        return false;
+      }
+    })();
+
+    if (location.hash === '#games' || cameFromGame) {
+      showGamesScreen({ updateHistory: false, scroll: false });
+      try {
+        if (location.hash !== '#games') {
+          history.replaceState({ screen: 'games' }, '', '#games');
+        }
+      } catch (e) { }
+    } else {
+      renderCharSelect();
+    }
   </script>
 </body>
 

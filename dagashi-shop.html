@@ -212,13 +212,27 @@
     }
 
     @keyframes charIdle {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-4px);
+      }
     }
 
     @keyframes charJump {
-      0%, 100% { transform: translateY(0) scale(1); }
-      45% { transform: translateY(-12px) scale(1.06); }
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      45% {
+        transform: translateY(-12px) scale(1.06);
+      }
     }
 
     .shop-right {
@@ -1026,7 +1040,7 @@
 <body class="theme-pastel-pink mode-buy" data-mascot="bunny">
   <div class="wrap">
     <header class="top-bar">
-      <a href="index.html" class="pill-btn">🏠 TOP</a>
+      <a href="index.html#games" class="pill-btn">🏠 TOP</a>
       <h1 class="game-title">🍬 だがしや おかいもの！</h1>
       <button id="sound-btn" class="pill-btn sound-on" type="button">🎵 ON</button>
     </header>
