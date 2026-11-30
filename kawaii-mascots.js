@@ -60,15 +60,34 @@
   MASCOTS.milk = MASCOTS.mintcat;
   MASCOTS.pomkuma = MASCOTS.bear;
 
+  const SELECTED_CHAR_KEY = 'KEISAN_ADVENTURE_SELECTED_CHAR';
+
+  function getSelectedCharId() {
+    try {
+      const saved = localStorage.getItem(SELECTED_CHAR_KEY);
+      if (saved && CHARS[saved]) return saved;
+    } catch (e) { }
+    return null;
+  }
+
+  function setSelectedCharId(id) {
+    try {
+      if (CHARS[id]) localStorage.setItem(SELECTED_CHAR_KEY, id);
+    } catch (e) { }
+  }
+
   window.KAWAII_CHARS = CHARS;
   window.KAWAII_MASCOTS = MASCOTS;
+  window.getSelectedCharId = getSelectedCharId;
+  window.setSelectedCharId = setSelectedCharId;
 
   // 各ゲームページに自動で応援マスコットを配置（TOPページ以外）
   function mountBuddy() {
-    const buddyKey = document.body.dataset.mascot;
-    if (!buddyKey || !MASCOTS[buddyKey]) return;
-
-    const m = MASCOTS[buddyKey];
+    const pageDefault = document.body.dataset.mascot;
+    if (!pageDefault) return;
+    const chosenKey = getSelectedCharId() || pageDefault;
+    const m = MASCOTS[chosenKey] || MASCOTS[pageDefault];
+    if (!m) return;
     const wrap = document.createElement('div');
     wrap.className = 'kawaii-buddy';
     wrap.innerHTML = `
