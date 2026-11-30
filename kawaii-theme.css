@@ -1,65 +1,81 @@
-/* サンリオ調 パステル＆ゆめかわ共通テーマ */
+/* ふんわり水彩絵本パステル共通テーマ（8キャラクターの世界観に統一） */
 :root {
-  --kawaii-ink: #5d4752;
-  --kawaii-pink: #ff8fb8;
-  --kawaii-pink-dark: #e06392;
-  --kawaii-pink-soft: #fff0f6;
-  --kawaii-blue: #8fd3ff;
-  --kawaii-mint: #8ce6c8;
-  --kawaii-lavender: #c9a7ff;
-  --kawaii-cream: #fff9e6;
+  --kawaii-ink: #5c4338;
+  --kawaii-ink-soft: #8a6e60;
+  --kawaii-cream: #fffaf3;
+  --kawaii-card: #fffdf9;
+  --kawaii-pink: #f497b6;
+  --kawaii-pink-dark: #d46d91;
+  --kawaii-mint: #8ed9c5;
+  --kawaii-mint-dark: #58b39c;
+  --kawaii-honey: #f7cf78;
+  --kawaii-honey-dark: #d6a444;
+  --kawaii-sky: #94ccf2;
+  --kawaii-sky-dark: #5ea0d1;
+  --kawaii-lavender: #c2aef2;
+  --kawaii-lavender-dark: #8e76cc;
+  --kawaii-peach: #f8b392;
+  --kawaii-peach-dark: #d98662;
+  --kawaii-border: #efd7c8;
 }
 
-/* 全体のふんわりパステル水玉背景とココアブラウン文字 */
+/* 全体のふんわりミルククリーム＆水彩ドット背景 */
 html, body {
   color: var(--kawaii-ink) !important;
-  background-color: #fff5f9 !important;
+  background-color: var(--kawaii-cream) !important;
   background-image:
-    radial-gradient(rgba(255, 168, 204, 0.28) 2.5px, transparent 2.5px),
-    radial-gradient(rgba(162, 221, 255, 0.28) 2.5px, transparent 2.5px) !important;
-  background-size: 32px 32px !important;
-  background-position: 0 0, 16px 16px !important;
+    radial-gradient(circle at 12% 16%, rgba(255, 206, 224, 0.36) 0%, transparent 42%),
+    radial-gradient(circle at 88% 20%, rgba(182, 236, 220, 0.36) 0%, transparent 44%),
+    radial-gradient(circle at 80% 88%, rgba(255, 232, 176, 0.38) 0%, transparent 45%),
+    radial-gradient(rgba(232, 185, 165, 0.25) 2px, transparent 2px),
+    radial-gradient(rgba(164, 218, 204, 0.25) 2px, transparent 2px) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px !important;
+  background-position: 0 0, 0 0, 0 0, 0 0, 17px 17px !important;
+  background-attachment: fixed !important;
 }
 
-/* 単色メインバーをミルキーパステル調に */
+/* 絵本リボン風のトップバー */
 .top-bar {
-  background: var(--kawaii-bar, #ff8fb8) !important;
-  box-shadow: 0 4px 0 var(--kawaii-bar-dark, #e06392) !important;
-  border-bottom: 2px dashed rgba(255, 255, 255, 0.55);
+  background: linear-gradient(180deg, var(--kawaii-bar, #f497b6) 0%, var(--kawaii-bar-mid, #eb86a8) 100%) !important;
+  box-shadow: 0 4px 0 var(--kawaii-bar-dark, #d46d91), 0 8px 16px rgba(92, 67, 56, 0.08) !important;
+  border-bottom: 2.5px dashed rgba(255, 255, 255, 0.72) !important;
 }
 
 .game-title {
-  text-shadow: 0 2px 0 rgba(160, 60, 100, 0.28) !important;
-  letter-spacing: 0.03em;
+  color: #ffffff !important;
+  text-shadow: 0 2px 0 rgba(92, 67, 56, 0.25) !important;
+  letter-spacing: 0.04em;
 }
 
 .pill-btn {
-  border: 2.5px solid #ffd1e3 !important;
+  border: 2.5px solid #edd6c7 !important;
   color: var(--kawaii-ink) !important;
-  background: #ffffff !important;
-  box-shadow: 0 3px 0 rgba(224, 99, 146, 0.22) !important;
+  background: #fffdf9 !important;
+  box-shadow: 0 3px 0 rgba(140, 102, 82, 0.22) !important;
+  transition: transform 0.1s ease;
 }
 .pill-btn.sound-on {
-  background: #fff9db !important;
-  color: #d97706 !important;
-  border-color: #ffe082 !important;
+  background: #fff7dc !important;
+  color: #b86b1b !important;
+  border-color: #f3d285 !important;
 }
 
-/* 難易度チップ・HUDのふんわり化 */
+/* 難易度・モードチップ（手描き絵本風） */
 .chip-group {
-  background: rgba(255, 255, 255, 0.92) !important;
-  border: 2.5px solid #ffd6e7 !important;
-  box-shadow: 0 3px 0 rgba(255, 143, 184, 0.18);
+  background: rgba(255, 253, 249, 0.94) !important;
+  border: 2.5px solid #eed6c8 !important;
+  box-shadow: 0 3px 0 rgba(140, 102, 82, 0.14) !important;
 }
 .mode-chip {
-  color: #7c6270 !important;
+  color: var(--kawaii-ink-soft) !important;
 }
 .mode-chip.active {
-  background: var(--kawaii-bar, #ff8fb8) !important;
+  background: var(--kawaii-bar, #f497b6) !important;
   color: #ffffff !important;
-  box-shadow: 0 2px 0 var(--kawaii-bar-dark, #e06392) !important;
+  box-shadow: 0 2px 0 var(--kawaii-bar-dark, #d46d91) !important;
 }
 
+/* 各ゲームのカード・ステージ・HUDをミルクホワイト×やさしい縁取りに統一 */
 .hud-box,
 .summary-card,
 .quest-card,
@@ -68,9 +84,18 @@ html, body {
 .mission-box,
 .tray-card,
 .stage,
-.place-col {
-  border-color: #ffcce0 !important;
-  box-shadow: 0 5px 0 rgba(255, 143, 184, 0.24) !important;
+.place-col,
+.board-card,
+.card-box,
+.clock-card,
+.result-card {
+  background-color: var(--kawaii-card) !important;
+  border-color: var(--kawaii-card-border, #efd5c6) !important;
+  box-shadow: 0 5px 0 var(--kawaii-card-shadow, rgba(168, 126, 104, 0.2)), 0 10px 20px rgba(92, 67, 56, 0.06) !important;
+}
+
+.hud-label {
+  color: var(--kawaii-ink-soft) !important;
 }
 
 .hud-val,
@@ -79,14 +104,14 @@ html, body {
 .goal-text,
 .mission-text,
 .tray-total {
-  color: #b84a7a !important;
+  color: var(--kawaii-accent-text, #a95271) !important;
 }
 
-/* 応援マスコットウィジェット */
+/* 応援マスコットウィジェット（枠なしの全身透過キャラがちょこんと応援） */
 .kawaii-buddy {
   position: fixed;
-  right: 10px;
-  bottom: 94px;
+  right: 8px;
+  bottom: 84px;
   z-index: 35;
   display: flex;
   flex-direction: column;
@@ -94,14 +119,14 @@ html, body {
   pointer-events: none;
 }
 .kawaii-bubble {
-  background: #ffffff;
-  color: #6b4c57;
-  border: 2.5px solid #ffb3d1;
+  background: #fffdf9;
+  color: var(--kawaii-ink);
+  border: 2.5px solid #e8c9b8;
   border-radius: 16px;
   padding: 5px 11px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
-  box-shadow: 0 4px 10px rgba(255, 143, 184, 0.25);
+  box-shadow: 0 4px 12px rgba(92, 67, 56, 0.14);
   margin-bottom: 4px;
   white-space: nowrap;
   opacity: 0;
@@ -116,36 +141,42 @@ html, body {
 .kawaii-bubble::after {
   content: '';
   position: absolute;
-  right: 18px;
+  right: 22px;
   bottom: -7px;
   width: 10px;
   height: 10px;
-  background: #fff;
-  border-right: 2.5px solid #ffb3d1;
-  border-bottom: 2.5px solid #ffb3d1;
+  background: #fffdf9;
+  border-right: 2.5px solid #e8c9b8;
+  border-bottom: 2.5px solid #e8c9b8;
   transform: rotate(45deg);
 }
 .kawaii-mascot-btn {
   pointer-events: auto;
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  border: 3px solid #ffffff;
-  background: radial-gradient(circle at 30% 30%, #ffffff, #ffe3ef);
-  box-shadow: 0 5px 14px rgba(224, 99, 146, 0.3);
+  width: 74px;
+  height: 78px;
+  border: none;
+  background: transparent;
   cursor: pointer;
-  padding: 4px;
+  padding: 0;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
+  filter: drop-shadow(0 5px 6px rgba(92, 67, 56, 0.2));
   animation: kawaiiFloat 2.6s ease-in-out infinite;
   transition: transform 0.12s;
 }
+.kawaii-mascot-btn .kawaii-char-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+}
 .kawaii-mascot-btn:active {
-  transform: scale(0.9);
+  transform: scale(0.92);
 }
 .kawaii-mascot-btn.hop {
-  animation: kawaiiHop 0.4s ease;
+  animation: kawaiiHop 0.42s ease;
 }
 @keyframes kawaiiFloat {
   0%, 100% { transform: translateY(0); }
@@ -156,10 +187,52 @@ html, body {
   45% { transform: translateY(-14px) scale(1.08); }
 }
 
-/* ページごとのパステルバー色 */
-body.theme-pastel-pink     { --kawaii-bar: #ff8fb8; --kawaii-bar-dark: #e06392; }
-body.theme-pastel-blue     { --kawaii-bar: #7cc7ff; --kawaii-bar-dark: #4ba3e3; }
-body.theme-pastel-mint     { --kawaii-bar: #6fd9b7; --kawaii-bar-dark: #42b390; }
-body.theme-pastel-lavender { --kawaii-bar: #b99aff; --kawaii-bar-dark: #8f6ee0; }
-body.theme-pastel-peach    { --kawaii-bar: #ffaa85; --kawaii-bar-dark: #e37f57; }
-body.theme-pastel-lemon    { --kawaii-bar: #f7c954; --kawaii-bar-dark: #d4a024; }
+/* ページごとの水彩パステルカラー（8キャラの色調に調和） */
+body.theme-pastel-pink {
+  --kawaii-bar: #f497b6;
+  --kawaii-bar-mid: #ec84a7;
+  --kawaii-bar-dark: #cc6588;
+  --kawaii-card-border: #f5cfe0;
+  --kawaii-card-shadow: rgba(212, 109, 145, 0.22);
+  --kawaii-accent-text: #b54c74;
+}
+body.theme-pastel-blue {
+  --kawaii-bar: #8ec5ee;
+  --kawaii-bar-mid: #7ab6e4;
+  --kawaii-bar-dark: #548fc0;
+  --kawaii-card-border: #cce3f5;
+  --kawaii-card-shadow: rgba(94, 160, 209, 0.22);
+  --kawaii-accent-text: #3d76a8;
+}
+body.theme-pastel-mint {
+  --kawaii-bar: #84d4be;
+  --kawaii-bar-mid: #70c7af;
+  --kawaii-bar-dark: #4da38c;
+  --kawaii-card-border: #c6eadf;
+  --kawaii-card-shadow: rgba(88, 179, 156, 0.22);
+  --kawaii-accent-text: #35806c;
+}
+body.theme-pastel-lavender {
+  --kawaii-bar: #bda7ee;
+  --kawaii-bar-mid: #ae96e4;
+  --kawaii-bar-dark: #846cc2;
+  --kawaii-card-border: #dfd4f7;
+  --kawaii-card-shadow: rgba(142, 118, 204, 0.22);
+  --kawaii-accent-text: #6a50a8;
+}
+body.theme-pastel-peach {
+  --kawaii-bar: #f7ad8c;
+  --kawaii-bar-mid: #ef9c78;
+  --kawaii-bar-dark: #ce7955;
+  --kawaii-card-border: #f5d3c2;
+  --kawaii-card-shadow: rgba(217, 134, 98, 0.22);
+  --kawaii-accent-text: #b85d3b;
+}
+body.theme-pastel-lemon {
+  --kawaii-bar: #f4c96b;
+  --kawaii-bar-mid: #eab952;
+  --kawaii-bar-dark: #c79532;
+  --kawaii-card-border: #f3e0b0;
+  --kawaii-card-shadow: rgba(214, 164, 68, 0.22);
+  --kawaii-accent-text: #9e6b1e;
+}
