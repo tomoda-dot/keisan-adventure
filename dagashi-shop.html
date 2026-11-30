@@ -79,11 +79,13 @@
       white-space: nowrap;
     }
 
-    /* 難易度バー */
+    /* モード・難易度バー */
     .controls-row {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
       align-items: center;
+      gap: 6px;
       flex-shrink: 0;
     }
     .chip-group {
@@ -95,7 +97,7 @@
       border: 2px solid #f48fb1;
     }
     .mode-chip {
-      padding: 4px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
       border: none;
       background: transparent;
@@ -104,6 +106,7 @@
       font-weight: 800;
       font-size: 12px;
       cursor: pointer;
+      white-space: nowrap;
     }
     .mode-chip.active {
       background: var(--pri);
@@ -111,7 +114,7 @@
       box-shadow: 0 2px 0 var(--pri-dark);
     }
 
-    /* お店屋さんカウンター（お客さんカード） */
+    /* お店屋さんカウンター（上部カード） */
     .customer-card {
       flex-shrink: 0;
       background: linear-gradient(180deg, #fffdf9 0%, #fff4f8 100%);
@@ -121,9 +124,8 @@
       display: flex;
       flex-direction: column;
     }
-    /* ストライプのひさし（オーニング） */
     .shop-awning {
-      height: 16px;
+      height: 15px;
       width: 100%;
       background: repeating-linear-gradient(
         90deg,
@@ -133,8 +135,17 @@
         #fff7fa 44px
       );
       border-bottom: 3px solid #f48fb1;
-      position: relative;
       flex-shrink: 0;
+    }
+    body.mode-buy .shop-awning {
+      background: repeating-linear-gradient(
+        90deg,
+        #ffab91 0px,
+        #ffab91 22px,
+        #fff8e1 22px,
+        #fff8e1 44px
+      );
+      border-bottom-color: #ffab91;
     }
     .shop-body {
       padding: 8px 12px 9px;
@@ -156,15 +167,15 @@
       min-width: 0;
     }
     .cust-avatar {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       background: #fff0f6;
       border: 2.5px solid #ffb3d1;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 26px;
       line-height: 1;
       flex-shrink: 0;
       animation: custBob 2.2s ease-in-out infinite;
@@ -216,12 +227,15 @@
       flex-shrink: 0;
     }
 
-    /* お買い物＆だしたお金 棚 */
+    /* おつりモード用：お買い物＆だしたお金 棚 */
     .items-and-pay {
       display: grid;
       grid-template-columns: 1.55fr 1fr;
       gap: 8px;
       align-items: stretch;
+    }
+    .items-and-pay.buy-layout {
+      grid-template-columns: 1fr;
     }
     .snack-box {
       background: linear-gradient(180deg, #fffaf2 0%, #fff0e6 100%);
@@ -256,8 +270,18 @@
       padding: 4px 8px;
       box-shadow: 0 2px 0 rgba(255, 138, 101, 0.25);
     }
+    .snack-item-card.clickable {
+      cursor: pointer;
+      transition: transform 0.08s;
+    }
+    .snack-item-card.clickable:active {
+      transform: scale(0.92);
+    }
+    .snack-item-card.pop-in {
+      animation: coinPop 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
     .snack-emoji {
-      font-size: clamp(24px, 5.5vw, 30px);
+      font-size: clamp(23px, 5vw, 28px);
       line-height: 1;
       filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
     }
@@ -277,7 +301,7 @@
       color: #d84315;
       border-radius: 6px;
       padding: 1px 5px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
       margin-top: 1px;
     }
@@ -302,12 +326,12 @@
       color: #c2185b;
     }
 
-    /* おきゃくさんが だしたお金（ビジュアル硬貨・お札） */
+    /* お金ボックス（だしたお金 / おこづかい） */
     .pay-box {
       background: linear-gradient(180deg, #fffde7 0%, #fff3e0 100%);
       border: 2.5px solid #ffb74d;
       border-radius: 16px;
-      padding: 6px 8px;
+      padding: 6px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -316,8 +340,13 @@
       text-align: center;
       box-shadow: inset 0 -3px 0 rgba(255, 167, 38, 0.2);
     }
+    .pay-box.row-style {
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 6px 14px;
+    }
     .pay-lbl {
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 900;
       color: #e65100;
     }
@@ -328,14 +357,14 @@
       gap: 6px;
     }
     .pay-coin-big {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 14px;
       position: relative;
       box-shadow: 0 3px 0 #64748b, inset 0 2px 4px rgba(255,255,255,0.8);
     }
@@ -343,6 +372,14 @@
       background: radial-gradient(circle at 30% 30%, #ffffff, #cbd5e1);
       border: 3px solid #64748b;
       color: #0f172a;
+    }
+    .pay-coin-big.c50 {
+      background: radial-gradient(circle at 30% 30%, #f8fafc, #94a3b8);
+      border: 3px solid #64748b;
+      color: #1e293b;
+      width: 38px;
+      height: 38px;
+      font-size: 13px;
     }
     .pay-coin-big.c500 {
       background: radial-gradient(circle at 30% 30%, #fef08a, #d97706);
@@ -352,30 +389,29 @@
       box-shadow: 0 3px 0 #92400e, inset 0 2px 4px rgba(255,255,255,0.6);
     }
     .pay-bill {
-      padding: 6px 12px;
+      padding: 5px 12px;
       border-radius: 8px;
       background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #e0f2fe 100%);
       border: 2.5px solid #0284c7;
       color: #0369a1;
       font-weight: 900;
-      font-size: 15px;
+      font-size: 14px;
       box-shadow: 0 3px 0 #0369a1;
-      position: relative;
       letter-spacing: 0.02em;
     }
     .pay-val {
       font-family: 'M PLUS Rounded 1c', sans-serif;
       font-weight: 900;
-      font-size: clamp(16px, 3.8vw, 20px);
+      font-size: clamp(16px, 3.8vw, 21px);
       color: #bf360c;
     }
 
-    /* 見える化ゲージ（おかいもの ＋ おつり ＝ だしたお金） */
+    /* 見える化ゲージ */
     .visual-meter-wrap {
       background: #ffffff;
       border: 2px solid #ffe082;
       border-radius: 14px;
-      padding: 6px 10px 7px;
+      padding: 5px 10px 6px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -418,7 +454,7 @@
 
     .meter-track {
       width: 100%;
-      height: 18px;
+      height: 17px;
       background: #f5f5f5;
       border-radius: 999px;
       border: 2px solid #e0e0e0;
@@ -435,7 +471,7 @@
         #f8bbd0 8px,
         #f8bbd0 16px
       );
-      transition: width 0.25s ease;
+      transition: width 0.22s ease;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -458,14 +494,16 @@
       overflow: hidden;
       white-space: nowrap;
     }
-    .meter-change.over {
+    .meter-change.over, .meter-item.over {
       background: linear-gradient(90deg, #ff7043 0%, #e53935 100%);
+      color: #ffffff;
     }
-    .meter-change.perfect {
+    .meter-change.perfect, .meter-item.perfect {
       background: linear-gradient(90deg, #ffca28 0%, #66bb6a 100%);
+      color: #ffffff;
     }
 
-    /* おつりトレイ（お店のカルトンマット風） */
+    /* 中央エリア：おつりトレイ / おかいものかご */
     .tray-card {
       flex: 1;
       min-height: 0;
@@ -478,6 +516,9 @@
       gap: 6px;
       position: relative;
     }
+    body.mode-buy .tray-card {
+      background: linear-gradient(180deg, #fffdf5 0%, #fff3e0 100%);
+    }
     .tray-head {
       display: flex;
       align-items: center;
@@ -486,16 +527,20 @@
       border-bottom: 2px dashed rgba(3, 169, 244, 0.28);
       padding-bottom: 5px;
     }
+    body.mode-buy .tray-head {
+      border-bottom-color: rgba(255, 152, 0, 0.3);
+    }
     .tray-total-wrap {
       display: flex;
       align-items: baseline;
       gap: 6px;
     }
     .tray-lbl { font-size: 12px; font-weight: 900; color: #0277bd; }
+    body.mode-buy .tray-lbl { color: #e65100; }
     .tray-total {
       font-family: 'M PLUS Rounded 1c', sans-serif;
       font-weight: 900;
-      font-size: clamp(22px, 5.2vw, 30px);
+      font-size: clamp(22px, 5vw, 28px);
       color: #ad1457;
     }
     .clear-btn {
@@ -509,6 +554,10 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 2px 0 rgba(2, 119, 189, 0.15);
+    }
+    body.mode-buy .clear-btn {
+      border-color: #ffcc80;
+      color: #e65100;
     }
     .clear-btn:active { transform: translateY(2px); }
 
@@ -527,6 +576,17 @@
       border: 2px solid rgba(129, 212, 250, 0.7);
       box-shadow: inset 0 3px 8px rgba(2, 119, 189, 0.1);
     }
+    body.mode-buy .tray-coins {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(255, 183, 77, 0.09) 0px,
+        rgba(255, 183, 77, 0.09) 10px,
+        rgba(255, 255, 255, 0.5) 10px,
+        rgba(255, 255, 255, 0.5) 20px
+      );
+      border-color: rgba(255, 183, 77, 0.7);
+      box-shadow: inset 0 3px 8px rgba(230, 81, 0, 0.08);
+    }
     .tray-empty {
       width: 100%;
       text-align: center;
@@ -534,7 +594,10 @@
       font-size: 13px;
       font-weight: 800;
       color: #0288d1;
-      opacity: 0.75;
+      opacity: 0.78;
+    }
+    body.mode-buy .tray-empty {
+      color: #ef6c00;
     }
 
     .feedback-bar {
@@ -604,7 +667,6 @@
       text-shadow: 0 1px 0 #78350f;
       box-shadow: 0 3px 0 #92400e, inset 0 2px 4px rgba(255,255,255,0.6);
     }
-    /* 5円・50円の穴表現 */
     .coin-5::after, .coin-50::after {
       content: '';
       position: absolute;
@@ -618,7 +680,7 @@
       pointer-events: none;
     }
 
-    /* 下部コイン選択（レジ引き出し風）＆決定ボタン */
+    /* 下部パレット（コイン引き出し / だがし棚）＆決定ボタン */
     .dock {
       flex-shrink: 0;
       display: flex;
@@ -629,12 +691,19 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       background: linear-gradient(180deg, #fffdf9 0%, #fff0f6 100%);
       border: 3px solid #f48fb1;
       border-radius: 18px;
-      padding: 7px 10px;
+      padding: 7px 8px;
       box-shadow: inset 0 3px 6px rgba(244, 143, 177, 0.18);
+    }
+    .coin-palette.shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: linear-gradient(180deg, #fffaf0 0%, #ffe8d6 100%);
+      border-color: #ffab91;
     }
     .palette-item {
       display: flex;
@@ -657,6 +726,70 @@
       color: #880e4f;
     }
 
+    /* おかいものモード用：だがし棚ボタン */
+    .shelf-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 2.5px solid #ffcc80;
+      border-radius: 14px;
+      padding: 6px 6px;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 3px 0 rgba(255, 152, 0, 0.25);
+      transition: transform 0.08s;
+      position: relative;
+    }
+    .shelf-btn:active { transform: translateY(2px); }
+    .shelf-btn.over-budget {
+      opacity: 0.55;
+    }
+    .shelf-emoji {
+      font-size: clamp(24px, 5.5vw, 30px);
+      line-height: 1;
+    }
+    .shelf-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+    }
+    .shelf-name {
+      font-size: 11px;
+      font-weight: 800;
+      color: #5d4037;
+      white-space: nowrap;
+    }
+    .shelf-price {
+      font-size: 13px;
+      font-weight: 900;
+      color: #d84315;
+      background: #fff3e0;
+      padding: 1px 6px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+    .shelf-badge {
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      background: #ec407a;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+    }
+
     .submit-btn {
       width: 100%;
       padding: 12px;
@@ -670,6 +803,11 @@
       text-shadow: 0 2px 0 #bf360c;
       cursor: pointer;
       box-shadow: 0 6px 0 #bf360c;
+    }
+    body.mode-buy .submit-btn {
+      background: linear-gradient(180deg, #66bb6a 0%, #2e7d32 100%);
+      text-shadow: 0 2px 0 #1b5e20;
+      box-shadow: 0 6px 0 #1b5e20;
     }
     .submit-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #bf360c; }
 
@@ -696,7 +834,7 @@
   <link rel="stylesheet" href="kawaii-theme.css">
   <script src="kawaii-mascots.js" defer></script>
 </head>
-<body class="theme-pastel-pink" data-mascot="milk">
+<body class="theme-pastel-pink mode-buy" data-mascot="milk">
   <div class="wrap">
     <header class="top-bar">
       <a href="index.html" class="pill-btn">🏠 TOP</a>
@@ -705,6 +843,10 @@
     </header>
 
     <div class="controls-row">
+      <div class="chip-group" id="play-group">
+        <button class="mode-chip active" data-play="buy" type="button">🛍️ おかいもの</button>
+        <button class="mode-chip" data-play="change" type="button">🤝 おつり</button>
+      </div>
       <div class="chip-group" id="diff-group">
         <button class="mode-chip active" data-diff="easy" type="button">かんたん</button>
         <button class="mode-chip" data-diff="normal" type="button">ふつう</button>
@@ -717,25 +859,25 @@
       <div class="shop-body">
         <div class="cust-top">
           <div class="cust-who">
-            <div class="cust-avatar" id="cust-face">🧒</div>
-            <div class="cust-bubble" id="cust-msg">これ ください！ おつりは いくらかな？</div>
+            <div class="cust-avatar" id="cust-face">🐻</div>
+            <div class="cust-bubble" id="cust-msg">いらっしゃい！ おこづかいで かってね！</div>
           </div>
-          <div class="score-pill" id="hud-score">⭐ 0にん</div>
+          <div class="score-pill" id="hud-score">⭐ 0かい</div>
         </div>
 
-        <div class="items-and-pay">
-          <div class="snack-box">
+        <div class="items-and-pay" id="items-and-pay">
+          <div class="snack-box" id="snack-box">
             <div class="snack-list" id="snack-list"></div>
             <div class="snack-total-row">
               <span class="snack-total-lbl">🛍️ ぜんぶで</span>
               <span class="snack-total-val" id="item-total-val">40円</span>
             </div>
           </div>
-          <div class="pay-box">
-            <div class="pay-lbl">おきゃくさんが だしたお金</div>
+          <div class="pay-box" id="pay-box">
+            <div class="pay-lbl" id="pay-lbl">おこづかい</div>
             <div class="pay-visual" id="pay-visual">
               <div class="pay-coin-big c100">100</div>
-              <div class="pay-val" id="pay-val">100円</div>
+              <div class="pay-val">100円</div>
             </div>
           </div>
         </div>
@@ -758,20 +900,20 @@
     <main class="tray-card">
       <div class="tray-head">
         <div class="tray-total-wrap">
-          <span class="tray-lbl">💰 おつりトレイ：</span>
+          <span class="tray-lbl" id="tray-lbl">🧺 おかいものかご：</span>
           <span class="tray-total" id="tray-total">0円</span>
         </div>
         <button class="clear-btn" id="clear-btn" type="button">↺ ぜんぶもどす</button>
       </div>
       <div class="tray-coins" id="tray-coins">
-        <div class="tray-empty">したの お金を タップして ならべよう！</div>
+        <div class="tray-empty">したの だがしを タップして かごに いれよう！</div>
       </div>
       <div class="feedback-bar" id="feedback-bar"></div>
     </main>
 
     <section class="dock">
       <div class="coin-palette" id="coin-palette"></div>
-      <button class="submit-btn" id="submit-btn" type="button">🤝 おつりを わたす！</button>
+      <button class="submit-btn" id="submit-btn" type="button">🛍️ これを かう！</button>
     </section>
   </div>
 
@@ -796,20 +938,22 @@
       { emoji: '🍘', name: 'せんべい', price: 25 },
       { emoji: '🍫', name: 'チョコ', price: 34 },
       { emoji: '🍮', name: 'プリン', price: 45 },
-      { emoji: '🍩', name: 'ドーナツ', price: 52 }
+      { emoji: '🍩', name: 'ドーナツ', price: 52 },
+      { emoji: '🍪', name: 'クッキー', price: 60 }
     ];
 
     const SNACKS_HARD = [
+      { emoji: '🍿', name: 'ポップコーン', price: 140 },
       { emoji: '🍫', name: 'チョコ箱', price: 120 },
       { emoji: '🍩', name: 'ドーナツ', price: 155 },
       { emoji: '🍦', name: 'アイス', price: 180 },
-      { emoji: '🍰', name: 'ケーキ', price: 245 },
       { emoji: '🧁', name: 'カップケーキ', price: 210 },
-      { emoji: '🍪', name: 'クッキー缶', price: 320 },
-      { emoji: '🍿', name: 'ポップコーン', price: 140 }
+      { emoji: '🍰', name: 'ケーキ', price: 245 },
+      { emoji: '🍪', name: 'クッキー缶', price: 320 }
     ];
 
     const CUSTOMERS = ['🧒', '👧', '👦', '👵', '🐻', '🐰', '🐱'];
+    const SHOPKEEPERS = ['🐻', '🐰', '🐱', '👵', '🐶'];
     const COINS_BY_DIFF = {
       easy: [10, 50],
       normal: [1, 5, 10, 50],
@@ -820,27 +964,42 @@
     const custFaceEl = $('cust-face');
     const custMsgEl = $('cust-msg');
     const hudScoreEl = $('hud-score');
+    const itemsAndPayEl = $('items-and-pay');
+    const snackBoxEl = $('snack-box');
     const snackListEl = $('snack-list');
     const itemTotalValEl = $('item-total-val');
+    const payBoxEl = $('pay-box');
+    const payLblEl = $('pay-lbl');
     const payVisualEl = $('pay-visual');
     const calcGuideEl = $('calc-guide');
     const meterStatusEl = $('meter-status');
     const meterItemEl = $('meter-item');
     const meterChangeEl = $('meter-change');
+    const trayLblEl = $('tray-lbl');
     const trayTotalEl = $('tray-total');
     const trayCoinsEl = $('tray-coins');
     const feedbackEl = $('feedback-bar');
     const paletteEl = $('coin-palette');
+    const submitBtnEl = $('submit-btn');
 
+    let playMode = 'buy'; // 'buy'（おかいもの） | 'change'（おつり）
     let diff = 'easy';
     let soundOn = true;
     let audioCtx = null;
 
+    // 共通・おつりモード用
     let itemTotal = 0;
     let lastItemTotal = -1;
     let paidAmount = 100;
     let expectedChange = 0;
     let trayCoins = [];
+
+    // おかいものモード用
+    let budget = 100;
+    let lastBudget = -1;
+    let shelfSnacks = [];
+    let basketSnacks = [];
+
     let score = 0;
     let locked = false;
 
@@ -888,6 +1047,11 @@
       playTone(pitch * 1.45, 0.09, 'sine', 0.12, 0.03);
     }
 
+    function playPickSfx() {
+      playTone(660, 0.06, 'triangle', 0.14, 0);
+      playTone(880, 0.08, 'triangle', 0.14, 0.04);
+    }
+
     function playWinSfx() {
       playTone(523.25, 0.09, 'triangle', 0.16, 0);
       playTone(659.25, 0.09, 'triangle', 0.16, 0.07);
@@ -920,24 +1084,33 @@
         payVisualEl.innerHTML = `<div class="pay-bill">💴 1000円</div>`;
       } else if (amount === 500) {
         payVisualEl.innerHTML = `<div class="pay-coin-big c500">500</div><div class="pay-val">500円</div>`;
+      } else if (amount === 200) {
+        payVisualEl.innerHTML = `<div class="pay-coin-big c100">100</div><div class="pay-coin-big c100">100</div><div class="pay-val">200円</div>`;
+      } else if (amount === 150) {
+        payVisualEl.innerHTML = `<div class="pay-coin-big c100">100</div><div class="pay-coin-big c50">50</div><div class="pay-val">150円</div>`;
       } else {
         payVisualEl.innerHTML = `<div class="pay-coin-big c100">100</div><div class="pay-val">${amount}円</div>`;
       }
     }
 
-    function updateVisualMeter(traySum) {
+    function updateHudScore() {
+      hudScoreEl.textContent = playMode === 'buy' ? `⭐ ${score}かい` : `⭐ ${score}にん`;
+    }
+
+    function updateVisualMeterChange(traySum) {
       const itemPct = (itemTotal / paidAmount) * 100;
       const changePct = Math.min(100 - itemPct, (traySum / paidAmount) * 100);
       const totalWithTray = itemTotal + traySum;
+
+      meterItemEl.classList.remove('over', 'perfect');
+      meterChangeEl.classList.remove('over', 'perfect');
+      meterStatusEl.classList.remove('over', 'perfect');
 
       meterItemEl.style.width = itemPct + '%';
       meterItemEl.textContent = itemPct >= 18 ? `${itemTotal}円` : '';
 
       meterChangeEl.style.width = Math.max(0, changePct) + '%';
       meterChangeEl.textContent = traySum > 0 && changePct >= 14 ? `+${traySum}円` : '';
-
-      meterChangeEl.classList.remove('over', 'perfect');
-      meterStatusEl.classList.remove('over', 'perfect');
 
       if (totalWithTray > paidAmount) {
         meterChangeEl.classList.add('over');
@@ -954,25 +1127,117 @@
       }
     }
 
+    function updateVisualMeterBuy(basketSum) {
+      const pct = Math.min(100, (basketSum / budget) * 100);
+      const remain = budget - basketSum;
+
+      meterItemEl.classList.remove('over', 'perfect');
+      meterChangeEl.classList.remove('over', 'perfect');
+      meterStatusEl.classList.remove('over', 'perfect');
+
+      meterItemEl.style.width = pct + '%';
+      meterItemEl.textContent = basketSum > 0 && pct >= 18 ? `${basketSum}円` : '';
+      meterChangeEl.style.width = '0%';
+      meterChangeEl.textContent = '';
+
+      if (remain < 0) {
+        meterItemEl.classList.add('over');
+        meterStatusEl.classList.add('over');
+        meterStatusEl.textContent = `💦 ${Math.abs(remain)}円 オーバー！`;
+        calcGuideEl.innerHTML = `<span class="cg-pay">おこづかい ${budget}円</span> / <span class="cg-item">かご ${basketSum}円</span>`;
+      } else if (remain === 0) {
+        meterItemEl.classList.add('perfect');
+        meterStatusEl.classList.add('perfect');
+        meterStatusEl.textContent = '🌟 ぴったり 使い切り！';
+        calcGuideEl.innerHTML = `<span class="cg-pay">${budget}円</span> − <span class="cg-item">${basketSum}円</span> ＝ <span class="cg-ans">おつり 0円 ✨</span>`;
+      } else if (basketSum === 0) {
+        meterStatusEl.textContent = 'すきな だがしを えらぼう！';
+        calcGuideEl.innerHTML = `<span class="cg-pay">おこづかい ${budget}円</span> で 買えるぶんを えらぼう！`;
+      } else {
+        meterStatusEl.textContent = `あと ${remain}円 つかえるよ`;
+        calcGuideEl.innerHTML = `<span class="cg-pay">${budget}円</span> − <span class="cg-item">${basketSum}円</span> ＝ <span class="cg-ans">のこり ${remain}円</span>`;
+      }
+    }
+
+    function pickShelfSnacks(pool, count) {
+      const copy = [...pool];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count).sort((a, b) => a.price - b.price);
+    }
+
+    function applyModeLayout() {
+      document.body.classList.toggle('mode-buy', playMode === 'buy');
+      if (playMode === 'buy') {
+        snackBoxEl.style.display = 'none';
+        itemsAndPayEl.classList.add('buy-layout');
+        payBoxEl.classList.add('row-style');
+        payLblEl.textContent = '👛 きみの おこづかい';
+        trayLblEl.textContent = '🧺 おかいものかご：';
+        paletteEl.classList.add('shelf-grid');
+        submitBtnEl.textContent = '🛍️ これを かう！';
+      } else {
+        snackBoxEl.style.display = '';
+        itemsAndPayEl.classList.remove('buy-layout');
+        payBoxEl.classList.remove('row-style');
+        payLblEl.textContent = 'おきゃくさんが だしたお金';
+        trayLblEl.textContent = '💰 おつりトレイ：';
+        paletteEl.classList.remove('shelf-grid');
+        submitBtnEl.textContent = '🤝 おつりを わたす！';
+      }
+      updateHudScore();
+    }
+
     function newProblem() {
       locked = false;
-      trayCoins = [];
       feedbackEl.className = 'feedback-bar';
       feedbackEl.textContent = '';
+      applyModeLayout();
 
+      if (playMode === 'buy') {
+        basketSnacks = [];
+        custFaceEl.textContent = SHOPKEEPERS[Math.floor(Math.random() * SHOPKEEPERS.length)];
+
+        if (diff === 'easy') {
+          const opts = [100, 150, 200];
+          const cands = opts.filter(v => v !== lastBudget);
+          budget = cands[Math.floor(Math.random() * cands.length)] || 100;
+          shelfSnacks = pickShelfSnacks(SNACKS_EASY, 6);
+        } else if (diff === 'normal') {
+          const opts = [100, 150, 200];
+          const cands = opts.filter(v => v !== lastBudget);
+          budget = cands[Math.floor(Math.random() * cands.length)] || 150;
+          shelfSnacks = pickShelfSnacks(SNACKS_NORMAL, 6);
+        } else {
+          const opts = [500, 1000];
+          const cands = opts.filter(v => v !== lastBudget);
+          budget = cands[Math.floor(Math.random() * cands.length)] || 500;
+          shelfSnacks = pickShelfSnacks(SNACKS_HARD, 6);
+        }
+        lastBudget = budget;
+
+        custMsgEl.textContent = `いらっしゃい！ ${budget}円で おかいものしてね！`;
+        renderPayVisual(budget);
+        renderBuyShelf();
+        renderBasket(false);
+        return;
+      }
+
+      // おつりモード（店員さん）
+      trayCoins = [];
       custFaceEl.textContent = CUSTOMERS[Math.floor(Math.random() * CUSTOMERS.length)];
       custMsgEl.textContent = 'これ ください！ おつりは いくらかな？';
 
       let chosen = [];
       if (diff === 'easy') {
-        // かんたん：商品は1個だけ（1回計算でおつりを出せる）
         const candidates = SNACKS_EASY.filter(s => s.price !== lastItemTotal);
         const pick = candidates[Math.floor(Math.random() * candidates.length)] || SNACKS_EASY[0];
         chosen = [pick];
         itemTotal = pick.price;
         paidAmount = 100;
       } else if (diff === 'normal') {
-        // ふつう：商品は1〜2個（合計は自動表示されるので1回計算でOK）
         const count = Math.random() < 0.4 ? 1 : 2;
         for (let i = 0; i < 40; i++) {
           const picks = Array.from({ length: count }, () => SNACKS_NORMAL[Math.floor(Math.random() * SNACKS_NORMAL.length)]);
@@ -989,7 +1254,6 @@
         }
         paidAmount = 100;
       } else {
-        // むずかしい：商品は2個（合計も式も表示して大きな引き算に集中）
         const count = 2;
         const payOpts = [500, 1000];
         paidAmount = payOpts[Math.floor(Math.random() * payOpts.length)];
@@ -1027,7 +1291,72 @@
       calcGuideEl.innerHTML = `<span class="cg-pay">${paidAmount}円</span> − <span class="cg-item">${itemTotal}円</span> ＝ <span class="cg-ans">おつり ？円</span>`;
 
       renderPalette();
-      renderTray();
+      renderTray(false);
+    }
+
+    function renderBuyShelf() {
+      const basketSum = basketSnacks.reduce((s, x) => s + x.price, 0);
+      paletteEl.innerHTML = '';
+      shelfSnacks.forEach(snack => {
+        const countInBasket = basketSnacks.filter(x => x.name === snack.name).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shelf-btn' + (basketSum + snack.price > budget ? ' over-budget' : '');
+        btn.innerHTML = `
+          <span class="shelf-emoji">${snack.emoji}</span>
+          <div class="shelf-info">
+            <span class="shelf-name">${snack.name}</span>
+            <span class="shelf-price">${snack.price}円</span>
+          </div>
+          ${countInBasket > 0 ? `<span class="shelf-badge">${countInBasket}</span>` : ''}
+        `;
+        btn.addEventListener('click', () => addSnackToBasket(snack));
+        paletteEl.appendChild(btn);
+      });
+    }
+
+    function renderBasket(animateLast = false) {
+      const sum = basketSnacks.reduce((s, x) => s + x.price, 0);
+      trayTotalEl.textContent = sum + '円';
+      updateVisualMeterBuy(sum);
+
+      if (basketSnacks.length === 0) {
+        trayCoinsEl.innerHTML = '<div class="tray-empty">したの だがしを タップして かごに いれよう！</div>';
+      } else {
+        trayCoinsEl.innerHTML = '';
+        basketSnacks.forEach((s, idx) => {
+          const card = document.createElement('div');
+          const isLast = animateLast && idx === basketSnacks.length - 1;
+          card.className = 'snack-item-card clickable' + (isLast ? ' pop-in' : '');
+          card.title = 'タップでもどす';
+          card.innerHTML = `
+            <span class="snack-emoji">${s.emoji}</span>
+            <div class="snack-meta">
+              <span class="snack-name">${s.name}</span>
+              <span class="snack-price-tag">${s.price}円</span>
+            </div>
+          `;
+          card.addEventListener('click', () => removeSnackFromBasket(idx));
+          trayCoinsEl.appendChild(card);
+        });
+      }
+      renderBuyShelf();
+    }
+
+    function addSnackToBasket(snack) {
+      if (locked) return;
+      basketSnacks.push(snack);
+      playPickSfx();
+      feedbackEl.textContent = '';
+      renderBasket(true);
+    }
+
+    function removeSnackFromBasket(idx) {
+      if (locked) return;
+      basketSnacks.splice(idx, 1);
+      playTone(440, 0.06, 'sine', 0.1);
+      feedbackEl.textContent = '';
+      renderBasket(false);
     }
 
     function renderPalette() {
@@ -1050,7 +1379,7 @@
     function renderTray(animateLast = false) {
       const sum = trayCoins.reduce((s, v) => s + v, 0);
       trayTotalEl.textContent = sum + '円';
-      updateVisualMeter(sum);
+      updateVisualMeterChange(sum);
 
       if (trayCoins.length === 0) {
         trayCoinsEl.innerHTML = '<div class="tray-empty">したの お金を タップして ならべよう！</div>';
@@ -1086,20 +1415,69 @@
     }
 
     $('clear-btn').addEventListener('click', () => {
-      if (locked || trayCoins.length === 0) return;
-      trayCoins = [];
-      playTone(360, 0.07, 'sine', 0.1);
-      feedbackEl.textContent = '';
-      renderTray(false);
+      if (locked) return;
+      if (playMode === 'buy') {
+        if (basketSnacks.length === 0) return;
+        basketSnacks = [];
+        playTone(360, 0.07, 'sine', 0.1);
+        feedbackEl.textContent = '';
+        renderBasket(false);
+      } else {
+        if (trayCoins.length === 0) return;
+        trayCoins = [];
+        playTone(360, 0.07, 'sine', 0.1);
+        feedbackEl.textContent = '';
+        renderTray(false);
+      }
     });
 
     $('submit-btn').addEventListener('click', () => {
       if (locked) return;
+
+      if (playMode === 'buy') {
+        const sum = basketSnacks.reduce((s, x) => s + x.price, 0);
+        if (basketSnacks.length === 0) {
+          playWrongSfx();
+          feedbackEl.className = 'feedback-bar bad';
+          feedbackEl.textContent = 'まずは したの だがしを えらんでね！';
+          return;
+        }
+        if (sum > budget) {
+          playWrongSfx();
+          feedbackEl.className = 'feedback-bar bad';
+          feedbackEl.textContent = `おこづかいが ${sum - budget}円 たりないよ！ かごを タップして へらそう`;
+          return;
+        }
+        locked = true;
+        score++;
+        updateHudScore();
+        const change = budget - sum;
+        const baseEarned = diff === 'easy' ? 3 : diff === 'normal' ? 5 : 8;
+        const isExact = change === 0;
+        const multiBonus = basketSnacks.length >= 2 ? 1 : 0;
+        const earned = baseEarned + (isExact ? 3 : multiBonus);
+        addAdventureCoins(earned, 1);
+
+        custFaceEl.textContent = '😄';
+        custMsgEl.textContent = isExact
+          ? 'すごーい！ ぴったり 使い切りだね！'
+          : `まいどあり！ おつりは ${change}円 だよ！`;
+        feedbackEl.className = 'feedback-bar';
+        feedbackEl.textContent = isExact
+          ? `🌟 ぴったりボーナス！ 🪙 +${earned}コイン！`
+          : `✨ おかいもの せいこう！（おつり ${change}円） 🪙 +${earned}コイン！`;
+        playWinSfx();
+        spawnConfetti();
+        setTimeout(newProblem, 1600);
+        return;
+      }
+
+      // おつりモード判定
       const sum = trayCoins.reduce((s, v) => s + v, 0);
       if (sum === expectedChange) {
         locked = true;
         score++;
-        hudScoreEl.textContent = '⭐ ' + score + 'にん';
+        updateHudScore();
         const earned = diff === 'easy' ? 3 : diff === 'normal' ? 5 : 8;
         addAdventureCoins(earned, 1);
 
@@ -1120,6 +1498,15 @@
           feedbackEl.textContent = `おしい！ おつりが おおすぎるよ（ごうけい ${itemTotal}円）`;
         }
       }
+    });
+
+    $('play-group').addEventListener('click', e => {
+      const btn = e.target.closest('.mode-chip');
+      if (!btn) return;
+      playMode = btn.dataset.play;
+      document.querySelectorAll('#play-group .mode-chip').forEach(c => c.classList.toggle('active', c === btn));
+      score = 0;
+      newProblem();
     });
 
     $('diff-group').addEventListener('click', e => {
