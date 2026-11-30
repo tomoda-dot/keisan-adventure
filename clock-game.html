@@ -9,10 +9,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Potta+One&family=M+PLUS+Rounded+1c:wght@700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --pri: #00897b;
-      --pri-dark: #004d40;
-      --bg: #e0f2f1;
-      --text: #263238;
+      --pri: #8ad4be;
+      --pri-dark: #589f8b;
+      --bg: #fffaf2;
+      --text: #5a3e31;
+      --line: #8a6552;
     }
     * {
       box-sizing: border-box;
@@ -23,34 +24,31 @@
       touch-action: manipulation;
     }
     html, body {
-      height: 100%;
-      overflow: hidden;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
       font-family: 'M PLUS Rounded 1c', sans-serif;
       background: var(--bg);
       color: var(--text);
     }
 
     .wrap {
-      height: 100dvh;
-      max-width: 760px;
+      min-height: 100dvh;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 0 14px 12px;
+      padding: 0 14px 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    /* 単色メインバー */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       flex-shrink: 0;
-      margin: 0 -14px;
-      padding: 10px 14px;
-      background: var(--pri);
-      box-shadow: 0 3px 0 var(--pri-dark);
+      padding: 8px 14px;
     }
     .pill-btn {
       display: inline-flex;
@@ -58,24 +56,16 @@
       gap: 4px;
       padding: 6px 12px;
       border-radius: 999px;
-      border: 2px solid #fff;
-      background: #fff;
-      color: var(--text);
       font-family: inherit;
       font-weight: 800;
       font-size: 13px;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 2px 0 rgba(0,0,0,0.12);
     }
-    .pill-btn:active { transform: translateY(2px); }
-    .pill-btn.sound-on { background: #fff8e1; color: #ef6c00; }
     .game-title {
       font-family: 'M PLUS Rounded 1c', sans-serif;
       font-weight: 900;
       font-size: clamp(18px, 4vw, 24px);
-      color: #fff;
-      text-shadow: 0 2px 0 var(--pri-dark);
       white-space: nowrap;
     }
 
@@ -90,90 +80,108 @@
     .chip-group {
       display: flex;
       gap: 4px;
-      background: rgba(255,255,255,0.8);
       padding: 4px;
       border-radius: 999px;
-      border: 2px solid #80cbc4;
     }
     .mode-chip {
-      padding: 5px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
       border: none;
       background: transparent;
-      color: #546e7a;
       font-family: inherit;
       font-weight: 800;
       font-size: 12px;
       cursor: pointer;
     }
-    .mode-chip.active {
-      background: var(--pri);
-      color: #fff;
-      box-shadow: 0 2px 0 var(--pri-dark);
-    }
 
-    /* お題カード */
+    /* キャラ付きお題カード */
     .quest-card {
       flex-shrink: 0;
-      background: #fff;
-      border-radius: 20px;
-      border: 3px solid #80cbc4;
-      padding: 10px 14px;
+      padding: 8px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 4px 0 #80cbc4;
     }
+    .quest-char {
+      width: 66px;
+      height: 72px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      filter: drop-shadow(0 3px 4px rgba(90, 62, 49, 0.16));
+      animation: charIdle 2.4s ease-in-out infinite;
+    }
+    .quest-char img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+    }
+    .quest-char.happy {
+      animation: charHop 0.42s ease 2;
+    }
+    @keyframes charIdle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes charHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-10px) scale(1.08); }
+    }
+
     .quest-main {
       flex: 1;
       text-align: center;
+      min-width: 0;
     }
     .quest-text {
       font-family: 'M PLUS Rounded 1c', sans-serif;
       font-weight: 900;
       font-size: clamp(18px, 4.4vw, 25px);
-      color: #004d40;
-      line-height: 1.3;
+      line-height: 1.28;
     }
     .quest-feedback {
-      font-size: 13px;
-      font-weight: 900;
-      color: #00897b;
-      min-height: 20px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #4a8c7a;
+      min-height: 19px;
       margin-top: 2px;
     }
-    .quest-feedback.bad { color: #e53935; }
+    .quest-feedback.bad { color: #d9534f; }
     .quest-score {
-      background: #e0f2f1;
-      border: 2px solid #80cbc4;
-      border-radius: 14px;
-      padding: 6px 10px;
+      background: #fff6dc;
+      border: 2.5px solid var(--line);
+      border-radius: 16px;
+      padding: 5px 10px;
       text-align: center;
-      min-width: 78px;
+      min-width: 72px;
+      box-shadow: 0 2px 0 rgba(138, 101, 82, 0.25);
     }
-    .qs-lbl { font-size: 10px; font-weight: 800; color: #546e7a; }
-    .qs-val { font-size: 18px; font-weight: 900; color: #004d40; }
+    .qs-lbl { font-size: 10px; font-weight: 800; color: #856657; }
+    .qs-val { font-size: 17px; font-weight: 900; color: #5a3e31; }
 
     /* 時計ステージ */
     .clock-stage {
-      flex: 1;
-      min-height: 0;
+      flex: 1 0 auto;
+      min-height: 250px;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
+      padding: 2px 0;
     }
     .clock-svg {
-      width: min(100%, 340px);
-      height: min(100%, 340px);
-      max-height: 100%;
+      width: min(88vw, 330px);
+      height: min(88vw, 330px);
+      max-height: 330px;
       touch-action: none;
-      filter: drop-shadow(0 10px 18px rgba(0, 77, 64, 0.16));
+      filter: drop-shadow(0 10px 14px rgba(90, 62, 49, 0.16));
       overflow: visible;
     }
-    .clock-svg.glow .hand-line {
-      filter: drop-shadow(0 0 10px #ffd54f);
+    .clock-svg.glow {
+      filter: drop-shadow(0 0 18px rgba(244, 201, 107, 0.85));
     }
     .hand-hit {
       cursor: grab;
@@ -182,49 +190,47 @@
       cursor: grabbing;
     }
 
-    /* 下部操作ドック */
+    /* 下部操作ドック（木製おもちゃボタン風） */
     .dock {
       flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      align-items: center;
+      gap: 9px;
+      padding-bottom: 4px;
     }
     .nudge-row {
+      width: 100%;
+      max-width: 540px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
     .nudge-btn {
       padding: 9px 4px;
-      border-radius: 14px;
-      border: 3px solid #fff;
-      background: #4db6ac;
+      border-radius: 16px;
+      background: #8ad4be;
       color: #fff;
       font-family: inherit;
       font-weight: 900;
-      font-size: clamp(12px, 3vw, 15px);
+      font-size: clamp(12px, 3vw, 14px);
       cursor: pointer;
-      box-shadow: 0 4px 0 #00695c;
     }
-    .nudge-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #00695c; }
-    .nudge-btn.hour { background: #ff8a65; box-shadow: 0 4px 0 #d84315; }
-    .nudge-btn.hour:active { box-shadow: 0 1px 0 #d84315; }
+    .nudge-btn.hour {
+      background: #f5a487;
+    }
 
     .check-btn {
-      width: 100%;
-      padding: 13px;
-      border-radius: 20px;
-      border: 4px solid #fff;
-      background: linear-gradient(180deg, #ffca28 0%, #ffa000 100%);
-      color: #fff;
+      width: min(100%, 300px);
+      padding: 12px 24px;
+      background: linear-gradient(180deg, #f7d27a 0%, #eab952 100%);
+      color: #5a3e31;
       font-family: 'M PLUS Rounded 1c', sans-serif;
       font-weight: 900;
-      font-size: clamp(20px, 5vw, 26px);
-      text-shadow: 0 2px 0 #e65100;
+      font-size: clamp(18px, 4.5vw, 22px);
       cursor: pointer;
-      box-shadow: 0 6px 0 #e65100;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) !important;
     }
-    .check-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #e65100; }
 
     /* 紙吹雪 */
     .confetti {
@@ -253,7 +259,7 @@
   <div class="wrap">
     <header class="top-bar">
       <a href="index.html" class="pill-btn">🏠 TOP</a>
-      <h1 class="game-title">🕒 とけいマスター！</h1>
+      <h1 class="game-title">とけいマスター！</h1>
       <button id="sound-btn" class="pill-btn sound-on" type="button">🎵 ON</button>
     </header>
 
@@ -266,6 +272,7 @@
     </div>
 
     <section class="quest-card">
+      <div class="quest-char" id="quest-char"></div>
       <div class="quest-main">
         <div class="quest-text" id="quest-text">3時 00分 にしよう！</div>
         <div class="quest-feedback" id="quest-feedback">はりを まわして「できた！」をおそう</div>
@@ -277,28 +284,52 @@
     </section>
 
     <main class="clock-stage">
-      <svg class="clock-svg" id="clock-svg" viewBox="0 0 320 320">
-        <!-- 外枠・文字盤 -->
-        <circle cx="160" cy="160" r="146" fill="#ffffff" stroke="#00897b" stroke-width="10"/>
-        <circle cx="160" cy="160" r="138" fill="#ffffff" stroke="#b2dfdb" stroke-width="2"/>
+      <svg class="clock-svg" id="clock-svg" viewBox="0 0 360 360">
+        <!-- 目覚まし時計の足 -->
+        <path d="M98 300 L78 334" stroke="#8a6552" stroke-width="14" stroke-linecap="round"/>
+        <path d="M98 300 L78 334" stroke="#f2ca70" stroke-width="8" stroke-linecap="round"/>
+        <path d="M262 300 L282 334" stroke="#8a6552" stroke-width="14" stroke-linecap="round"/>
+        <path d="M262 300 L282 334" stroke="#f2ca70" stroke-width="8" stroke-linecap="round"/>
+
+        <!-- ツインベル（耳みたいな可愛いベル） -->
+        <g transform="rotate(-34 94 72)">
+          <path d="M62 78 C62 46, 126 46, 126 78 Z" fill="#f7cf78" stroke="#8a6552" stroke-width="5" stroke-linejoin="round"/>
+          <line x1="94" y1="78" x2="94" y2="96" stroke="#8a6552" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <g transform="rotate(34 266 72)">
+          <path d="M234 78 C234 46, 298 46, 298 78 Z" fill="#f7cf78" stroke="#8a6552" stroke-width="5" stroke-linejoin="round"/>
+          <line x1="266" y1="78" x2="266" y2="96" stroke="#8a6552" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <!-- ベルのハンマー -->
+        <line x1="180" y1="54" x2="180" y2="34" stroke="#8a6552" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="180" cy="30" r="8" fill="#f497b6" stroke="#8a6552" stroke-width="4"/>
+
+        <!-- 木製風外枠＆パステル文字盤 -->
+        <circle cx="180" cy="186" r="142" fill="#e9c8a6" stroke="#8a6552" stroke-width="6"/>
+        <circle cx="180" cy="186" r="130" fill="#fffdf7" stroke="#8a6552" stroke-width="3.5"/>
+        <circle cx="180" cy="186" r="122" fill="none" stroke="#f3e2ce" stroke-width="2" stroke-dasharray="5 5"/>
+
         <g id="ticks-layer"></g>
         <g id="numbers-layer"></g>
 
-        <!-- 短い針（時針） -->
-        <g id="hour-hand-group" transform="rotate(0 160 160)">
-          <line class="hand-line" x1="160" y1="168" x2="160" y2="86" stroke="#ff7043" stroke-width="11" stroke-linecap="round"/>
-          <line class="hand-hit" data-hand="hour" x1="160" y1="168" x2="160" y2="80" stroke="transparent" stroke-width="34" stroke-linecap="round"/>
+        <!-- 短い針（時針：パステルコーラル＋ココア縁取り） -->
+        <g id="hour-hand-group" transform="rotate(0 180 186)">
+          <line x1="180" y1="194" x2="180" y2="114" stroke="#8a6552" stroke-width="15" stroke-linecap="round"/>
+          <line class="hand-line" x1="180" y1="194" x2="180" y2="114" stroke="#f5987c" stroke-width="9" stroke-linecap="round"/>
+          <line class="hand-hit" data-hand="hour" x1="180" y1="194" x2="180" y2="108" stroke="transparent" stroke-width="34" stroke-linecap="round"/>
         </g>
 
-        <!-- 長い針（分針） -->
-        <g id="min-hand-group" transform="rotate(0 160 160)">
-          <line class="hand-line" x1="160" y1="172" x2="160" y2="44" stroke="#00897b" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="160" cy="46" r="7" fill="#00897b" opacity="0.25" pointer-events="none"/>
-          <line class="hand-hit" data-hand="min" x1="160" y1="172" x2="160" y2="36" stroke="transparent" stroke-width="36" stroke-linecap="round"/>
+        <!-- 長い針（分針：パステルミント＋ココア縁取り） -->
+        <g id="min-hand-group" transform="rotate(0 180 186)">
+          <line x1="180" y1="198" x2="180" y2="74" stroke="#8a6552" stroke-width="11" stroke-linecap="round"/>
+          <line class="hand-line" x1="180" y1="198" x2="180" y2="74" stroke="#76ccb3" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="180" cy="76" r="7" fill="#76ccb3" stroke="#8a6552" stroke-width="2.5" pointer-events="none"/>
+          <line class="hand-hit" data-hand="min" x1="180" y1="198" x2="180" y2="68" stroke="transparent" stroke-width="36" stroke-linecap="round"/>
         </g>
 
         <!-- 中央のピン -->
-        <circle cx="160" cy="160" r="10" fill="#ffb300" stroke="#ffffff" stroke-width="3"/>
+        <circle cx="180" cy="186" r="11" fill="#f7cf78" stroke="#8a6552" stroke-width="3.5"/>
+        <circle cx="177" cy="183" r="3" fill="#fffdf7"/>
       </svg>
     </main>
 
@@ -309,7 +340,7 @@
         <button class="nudge-btn" type="button" onclick="nudge(-5)">◀ 5ふん</button>
         <button class="nudge-btn" type="button" onclick="nudge(5)">5ふん ▶</button>
       </div>
-      <button class="check-btn" id="check-btn" type="button">✨ できた！</button>
+      <button class="check-btn" id="check-btn" type="button">できた！</button>
     </section>
   </div>
 
@@ -323,18 +354,25 @@
     const questTextEl = $('quest-text');
     const questFbEl = $('quest-feedback');
     const hudScoreEl = $('hud-score');
+    const questCharEl = $('quest-char');
 
     let diff = 'easy';
     let soundOn = true;
     let audioCtx = null;
 
-    let currentTotalMin = 0; // 0〜719
-    let targetTotalMin = 180; // 3:00
+    let currentTotalMin = 0;
+    let targetTotalMin = 180;
     let score = 0;
     let locked = false;
 
     let draggingHand = null;
     let lastAngleDeg = 0;
+
+    function mountQuestChar() {
+      const saved = (window.getSelectedCharId && window.getSelectedCharId()) || 'traincat';
+      const ch = (window.KAWAII_MASCOTS && window.KAWAII_MASCOTS[saved]) || { img: 'assets/chars/traincat.png', name: 'しゃしょうねこ' };
+      questCharEl.innerHTML = `<img src="${ch.img}" alt="${ch.name}">`;
+    }
 
     function addAdventureCoins(earnedCoins, solvedDelta = 0) {
       try {
@@ -379,7 +417,6 @@
     }
 
     function playChimeSfx() {
-      // 学校チャイム風
       playTone(587.33, 0.18, 'triangle', 0.18, 0);
       playTone(739.99, 0.18, 'triangle', 0.18, 0.14);
       playTone(659.25, 0.18, 'triangle', 0.18, 0.28);
@@ -393,7 +430,7 @@
 
     function spawnConfetti() {
       const box = $('confetti');
-      const colors = ['#ffca28', '#00897b', '#ff7043', '#42a5f5', '#ab47bc'];
+      const colors = ['#f497b6', '#f7cf78', '#8ad4be', '#94c8ec', '#bfa9ec'];
       for (let i = 0; i < 26; i++) {
         const p = document.createElement('div');
         p.className = 'confetti-piece';
@@ -409,13 +446,13 @@
     function buildClockFace() {
       const ticks = $('ticks-layer');
       const nums = $('numbers-layer');
-      const cx = 160, cy = 160;
+      const cx = 180, cy = 186;
 
       for (let m = 0; m < 60; m++) {
         const angle = (m * 6) * Math.PI / 180;
         const isHour = m % 5 === 0;
-        const r1 = isHour ? 123 : 129;
-        const r2 = 135;
+        const r1 = isHour ? 109 : 114;
+        const r2 = 120;
         const x1 = cx + Math.sin(angle) * r1;
         const y1 = cy - Math.cos(angle) * r1;
         const x2 = cx + Math.sin(angle) * r2;
@@ -426,15 +463,15 @@
         line.setAttribute('y1', y1);
         line.setAttribute('x2', x2);
         line.setAttribute('y2', y2);
-        line.setAttribute('stroke', isHour ? '#00695c' : '#b0bec5');
-        line.setAttribute('stroke-width', isHour ? '3.5' : '1.5');
+        line.setAttribute('stroke', isHour ? '#8a6552' : '#d8c3b4');
+        line.setAttribute('stroke-width', isHour ? '3.4' : '1.6');
         line.setAttribute('stroke-linecap', 'round');
         ticks.appendChild(line);
       }
 
       for (let h = 1; h <= 12; h++) {
         const angle = (h * 30) * Math.PI / 180;
-        const r = 104;
+        const r = 91;
         const x = cx + Math.sin(angle) * r;
         const y = cy - Math.cos(angle) * r;
 
@@ -445,8 +482,8 @@
         txt.setAttribute('dominant-baseline', 'central');
         txt.setAttribute('font-family', 'M PLUS Rounded 1c, sans-serif');
         txt.setAttribute('font-weight', '900');
-        txt.setAttribute('font-size', '22');
-        txt.setAttribute('fill', '#263238');
+        txt.setAttribute('font-size', '21');
+        txt.setAttribute('fill', '#5a3e31');
         txt.textContent = h;
         nums.appendChild(txt);
       }
@@ -469,13 +506,14 @@
       const norm = normalizeMin(currentTotalMin);
       const minAngle = (norm % 60) * 6;
       const hourAngle = (norm / 720) * 360;
-      minGroup.setAttribute('transform', `rotate(${minAngle} 160 160)`);
-      hourGroup.setAttribute('transform', `rotate(${hourAngle} 160 160)`);
+      minGroup.setAttribute('transform', `rotate(${minAngle} 180 186)`);
+      hourGroup.setAttribute('transform', `rotate(${hourAngle} 180 186)`);
     }
 
     function newProblem() {
       locked = false;
       clockSvg.classList.remove('glow');
+      questCharEl.classList.remove('happy');
       questFbEl.className = 'quest-feedback';
       questFbEl.textContent = 'はりを まわして「できた！」をおそう';
 
@@ -483,7 +521,7 @@
         const h = 1 + Math.floor(Math.random() * 12);
         const m = Math.random() < 0.5 ? 0 : 30;
         targetTotalMin = normalizeMin((h % 12) * 60 + m);
-        currentTotalMin = 0; // 12:00からスタート
+        currentTotalMin = 0;
         questTextEl.textContent = `${h}時 ${m === 0 ? '00' : '30'}分 にしよう！`;
       } else if (diff === 'normal') {
         const h = 1 + Math.floor(Math.random() * 12);
@@ -492,7 +530,6 @@
         currentTotalMin = 0;
         questTextEl.textContent = `${h}時 ${m < 10 ? '0' + m : m}分 にしよう！`;
       } else {
-        // むずかしい：経過時間・逆算
         const startH = 1 + Math.floor(Math.random() * 12);
         const startM = Math.floor(Math.random() * 12) * 5;
         const startTotal = normalizeMin((startH % 12) * 60 + startM);
@@ -517,8 +554,8 @@
 
     function getPointerAngleDeg(clientX, clientY) {
       const rect = clockSvg.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
+      const cx = rect.left + rect.width * (180 / 360);
+      const cy = rect.top + rect.height * (186 / 360);
       let deg = Math.atan2(clientX - cx, -(clientY - cy)) * (180 / Math.PI);
       if (deg < 0) deg += 360;
       return deg;
@@ -527,12 +564,7 @@
     function onPointerDown(e) {
       if (locked) return;
       const hit = e.target.closest('.hand-hit');
-      if (hit) {
-        draggingHand = hit.dataset.hand;
-      } else {
-        // 文字盤タップでも分針をつかめるようにする
-        draggingHand = 'min';
-      }
+      draggingHand = hit ? hit.dataset.hand : 'min';
       lastAngleDeg = getPointerAngleDeg(e.clientX, e.clientY);
       clockSvg.setPointerCapture(e.pointerId);
     }
@@ -556,7 +588,6 @@
     function onPointerUp(e) {
       if (!draggingHand) return;
       draggingHand = null;
-      // 5分刻みに軽くスナップ（子供が合わせやすい）
       currentTotalMin = normalizeMin(Math.round(currentTotalMin / 5) * 5);
       playTickSfx();
       renderHands();
@@ -579,6 +610,7 @@
         addAdventureCoins(earned, 1);
 
         clockSvg.classList.add('glow');
+        questCharEl.classList.add('happy');
         questFbEl.className = 'quest-feedback';
         questFbEl.textContent = `✨ せいかい！（${formatClock(snapped)}） 🪙 +${earned}コイン！`;
         playChimeSfx();
@@ -607,6 +639,7 @@
       if (soundOn) playTickSfx();
     });
 
+    window.addEventListener('DOMContentLoaded', mountQuestChar);
     buildClockFace();
     newProblem();
   </script>

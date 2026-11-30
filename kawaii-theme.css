@@ -1,81 +1,80 @@
-/* ふんわり水彩絵本パステル共通テーマ（8キャラクターの世界観に統一） */
+/* 脱AI・手描き水彩絵本ゲーム共通テーマ（8キャラ＆絵本背景と完全統一） */
 :root {
-  --kawaii-ink: #5c4338;
-  --kawaii-ink-soft: #8a6e60;
-  --kawaii-cream: #fffaf3;
-  --kawaii-card: #fffdf9;
-  --kawaii-pink: #f497b6;
-  --kawaii-pink-dark: #d46d91;
-  --kawaii-mint: #8ed9c5;
-  --kawaii-mint-dark: #58b39c;
-  --kawaii-honey: #f7cf78;
-  --kawaii-honey-dark: #d6a444;
-  --kawaii-sky: #94ccf2;
-  --kawaii-sky-dark: #5ea0d1;
-  --kawaii-lavender: #c2aef2;
-  --kawaii-lavender-dark: #8e76cc;
-  --kawaii-peach: #f8b392;
-  --kawaii-peach-dark: #d98662;
-  --kawaii-border: #efd7c8;
+  --kawaii-ink: #5a3e31;
+  --kawaii-ink-soft: #856657;
+  --kawaii-line: #8a6552;
+  --kawaii-paper: rgba(255, 252, 245, 0.94);
+  --kawaii-cream: #fffaf2;
+  --kawaii-shadow: rgba(90, 62, 49, 0.16);
 }
 
-/* 全体のふんわりミルククリーム＆水彩ドット背景 */
+/* 絵本イラスト背景（全ゲーム共通で世界観を統一） */
 html, body {
   color: var(--kawaii-ink) !important;
   background-color: var(--kawaii-cream) !important;
-  background-image:
-    radial-gradient(circle at 12% 16%, rgba(255, 206, 224, 0.36) 0%, transparent 42%),
-    radial-gradient(circle at 88% 20%, rgba(182, 236, 220, 0.36) 0%, transparent 44%),
-    radial-gradient(circle at 80% 88%, rgba(255, 232, 176, 0.38) 0%, transparent 45%),
-    radial-gradient(rgba(232, 185, 165, 0.25) 2px, transparent 2px),
-    radial-gradient(rgba(164, 218, 204, 0.25) 2px, transparent 2px) !important;
-  background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px !important;
-  background-position: 0 0, 0 0, 0 0, 0 0, 17px 17px !important;
+  background-image: url('assets/bg/storybook-bg.jpg') !important;
+  background-size: cover !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
   background-attachment: fixed !important;
 }
 
-/* 絵本リボン風のトップバー */
+/* 画面端ベタ塗りバーをやめ、絵本の手描き看板リボンに */
 .top-bar {
-  background: linear-gradient(180deg, var(--kawaii-bar, #f497b6) 0%, var(--kawaii-bar-mid, #eb86a8) 100%) !important;
-  box-shadow: 0 4px 0 var(--kawaii-bar-dark, #d46d91), 0 8px 16px rgba(92, 67, 56, 0.08) !important;
-  border-bottom: 2.5px dashed rgba(255, 255, 255, 0.72) !important;
+  margin: 10px 0 2px !important;
+  padding: 8px 14px !important;
+  border-radius: 22px !important;
+  border: 3px solid var(--kawaii-line) !important;
+  background: var(--kawaii-bar, #f3a6be) !important;
+  box-shadow: 0 4px 0 var(--kawaii-line), 0 8px 16px var(--kawaii-shadow) !important;
+  position: relative;
 }
 
 .game-title {
   color: #ffffff !important;
-  text-shadow: 0 2px 0 rgba(92, 67, 56, 0.25) !important;
+  text-shadow:
+    -1.5px -1.5px 0 var(--kawaii-line),
+     1.5px -1.5px 0 var(--kawaii-line),
+    -1.5px  1.5px 0 var(--kawaii-line),
+     1.5px  1.5px 0 var(--kawaii-line),
+     0 3px 0 rgba(90, 62, 49, 0.35) !important;
   letter-spacing: 0.04em;
 }
 
+/* 手描きココア枠の丸ボタン */
 .pill-btn {
-  border: 2.5px solid #edd6c7 !important;
+  border: 2.5px solid var(--kawaii-line) !important;
   color: var(--kawaii-ink) !important;
-  background: #fffdf9 !important;
-  box-shadow: 0 3px 0 rgba(140, 102, 82, 0.22) !important;
-  transition: transform 0.1s ease;
+  background: #fffdf8 !important;
+  box-shadow: 0 3px 0 var(--kawaii-line) !important;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.pill-btn:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 1px 0 var(--kawaii-line) !important;
 }
 .pill-btn.sound-on {
-  background: #fff7dc !important;
-  color: #b86b1b !important;
-  border-color: #f3d285 !important;
+  background: #fff4cc !important;
+  color: #8c5218 !important;
 }
 
-/* 難易度・モードチップ（手描き絵本風） */
+/* 難易度・モード切替タブ（クラフト紙×ココア線画） */
 .chip-group {
-  background: rgba(255, 253, 249, 0.94) !important;
-  border: 2.5px solid #eed6c8 !important;
-  box-shadow: 0 3px 0 rgba(140, 102, 82, 0.14) !important;
+  background: var(--kawaii-paper) !important;
+  border: 2.5px solid var(--kawaii-line) !important;
+  box-shadow: 0 3px 0 rgba(138, 101, 82, 0.25) !important;
 }
 .mode-chip {
   color: var(--kawaii-ink-soft) !important;
 }
 .mode-chip.active {
-  background: var(--kawaii-bar, #f497b6) !important;
+  background: var(--kawaii-bar, #f3a6be) !important;
   color: #ffffff !important;
-  box-shadow: 0 2px 0 var(--kawaii-bar-dark, #d46d91) !important;
+  text-shadow: 0 1px 0 rgba(90, 62, 49, 0.35);
+  box-shadow: 0 2px 0 var(--kawaii-line) !important;
 }
 
-/* 各ゲームのカード・ステージ・HUDをミルクホワイト×やさしい縁取りに統一 */
+/* カード・ステージ・HUDを「手描き絵本ノート」質感に統一 */
 .hud-box,
 .summary-card,
 .quest-card,
@@ -89,9 +88,10 @@ html, body {
 .card-box,
 .clock-card,
 .result-card {
-  background-color: var(--kawaii-card) !important;
-  border-color: var(--kawaii-card-border, #efd5c6) !important;
-  box-shadow: 0 5px 0 var(--kawaii-card-shadow, rgba(168, 126, 104, 0.2)), 0 10px 20px rgba(92, 67, 56, 0.06) !important;
+  background: var(--kawaii-paper) !important;
+  border: 3px solid var(--kawaii-line) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 5px 0 rgba(138, 101, 82, 0.28), 0 10px 22px rgba(90, 62, 49, 0.08) !important;
 }
 
 .hud-label {
@@ -104,14 +104,42 @@ html, body {
 .goal-text,
 .mission-text,
 .tray-total {
-  color: var(--kawaii-accent-text, #a95271) !important;
+  color: var(--kawaii-ink) !important;
 }
 
-/* 応援マスコットウィジェット（枠なしの全身透過キャラがちょこんと応援） */
+/* ギラギラしたAIボタンを温かみある木製・絵本スタンプ風ボタンへ */
+.check-btn,
+.submit-btn,
+.retry-btn {
+  border: 3px solid var(--kawaii-line) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 5px 0 var(--kawaii-line), 0 8px 16px rgba(90, 62, 49, 0.14) !important;
+  text-shadow: 0 2px 0 rgba(90, 62, 49, 0.35) !important;
+}
+.check-btn:active,
+.submit-btn:active,
+.retry-btn:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 2px 0 var(--kawaii-line) !important;
+}
+
+.nudge-btn,
+.atk-btn {
+  border: 3px solid var(--kawaii-line) !important;
+  box-shadow: 0 4px 0 var(--kawaii-line) !important;
+  text-shadow: 0 1.5px 0 rgba(90, 62, 49, 0.3) !important;
+}
+.nudge-btn:active,
+.atk-btn:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 1px 0 var(--kawaii-line) !important;
+}
+
+/* 応援マスコットウィジェット（絵本の住人としてしっかり存在感） */
 .kawaii-buddy {
   position: fixed;
-  right: 8px;
-  bottom: 84px;
+  right: 12px;
+  bottom: 14px;
   z-index: 35;
   display: flex;
   flex-direction: column;
@@ -119,14 +147,14 @@ html, body {
   pointer-events: none;
 }
 .kawaii-bubble {
-  background: #fffdf9;
+  background: #fffdf8;
   color: var(--kawaii-ink);
-  border: 2.5px solid #e8c9b8;
+  border: 2.5px solid var(--kawaii-line);
   border-radius: 16px;
-  padding: 5px 11px;
-  font-size: 11.5px;
+  padding: 5px 12px;
+  font-size: 12px;
   font-weight: 800;
-  box-shadow: 0 4px 12px rgba(92, 67, 56, 0.14);
+  box-shadow: 0 3px 0 rgba(138, 101, 82, 0.25);
   margin-bottom: 4px;
   white-space: nowrap;
   opacity: 0;
@@ -141,19 +169,19 @@ html, body {
 .kawaii-bubble::after {
   content: '';
   position: absolute;
-  right: 22px;
+  right: 24px;
   bottom: -7px;
   width: 10px;
   height: 10px;
-  background: #fffdf9;
-  border-right: 2.5px solid #e8c9b8;
-  border-bottom: 2.5px solid #e8c9b8;
+  background: #fffdf8;
+  border-right: 2.5px solid var(--kawaii-line);
+  border-bottom: 2.5px solid var(--kawaii-line);
   transform: rotate(45deg);
 }
 .kawaii-mascot-btn {
   pointer-events: auto;
-  width: 74px;
-  height: 78px;
+  width: 84px;
+  height: 90px;
   border: none;
   background: transparent;
   cursor: pointer;
@@ -161,7 +189,7 @@ html, body {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  filter: drop-shadow(0 5px 6px rgba(92, 67, 56, 0.2));
+  filter: drop-shadow(0 5px 5px rgba(90, 62, 49, 0.22));
   animation: kawaiiFloat 2.6s ease-in-out infinite;
   transition: transform 0.12s;
 }
@@ -187,52 +215,21 @@ html, body {
   45% { transform: translateY(-14px) scale(1.08); }
 }
 
-/* ページごとの水彩パステルカラー（8キャラの色調に調和） */
-body.theme-pastel-pink {
-  --kawaii-bar: #f497b6;
-  --kawaii-bar-mid: #ec84a7;
-  --kawaii-bar-dark: #cc6588;
-  --kawaii-card-border: #f5cfe0;
-  --kawaii-card-shadow: rgba(212, 109, 145, 0.22);
-  --kawaii-accent-text: #b54c74;
+@media (max-width: 640px) {
+  .kawaii-buddy {
+    right: 6px;
+    bottom: 76px;
+  }
+  .kawaii-mascot-btn {
+    width: 64px;
+    height: 68px;
+  }
 }
-body.theme-pastel-blue {
-  --kawaii-bar: #8ec5ee;
-  --kawaii-bar-mid: #7ab6e4;
-  --kawaii-bar-dark: #548fc0;
-  --kawaii-card-border: #cce3f5;
-  --kawaii-card-shadow: rgba(94, 160, 209, 0.22);
-  --kawaii-accent-text: #3d76a8;
-}
-body.theme-pastel-mint {
-  --kawaii-bar: #84d4be;
-  --kawaii-bar-mid: #70c7af;
-  --kawaii-bar-dark: #4da38c;
-  --kawaii-card-border: #c6eadf;
-  --kawaii-card-shadow: rgba(88, 179, 156, 0.22);
-  --kawaii-accent-text: #35806c;
-}
-body.theme-pastel-lavender {
-  --kawaii-bar: #bda7ee;
-  --kawaii-bar-mid: #ae96e4;
-  --kawaii-bar-dark: #846cc2;
-  --kawaii-card-border: #dfd4f7;
-  --kawaii-card-shadow: rgba(142, 118, 204, 0.22);
-  --kawaii-accent-text: #6a50a8;
-}
-body.theme-pastel-peach {
-  --kawaii-bar: #f7ad8c;
-  --kawaii-bar-mid: #ef9c78;
-  --kawaii-bar-dark: #ce7955;
-  --kawaii-card-border: #f5d3c2;
-  --kawaii-card-shadow: rgba(217, 134, 98, 0.22);
-  --kawaii-accent-text: #b85d3b;
-}
-body.theme-pastel-lemon {
-  --kawaii-bar: #f4c96b;
-  --kawaii-bar-mid: #eab952;
-  --kawaii-bar-dark: #c79532;
-  --kawaii-card-border: #f3e0b0;
-  --kawaii-card-shadow: rgba(214, 164, 68, 0.22);
-  --kawaii-accent-text: #9e6b1e;
-}
+
+/* ページごとの水彩パステル看板カラー */
+body.theme-pastel-pink     { --kawaii-bar: #f3a1be; }
+body.theme-pastel-blue     { --kawaii-bar: #94c8ec; }
+body.theme-pastel-mint     { --kawaii-bar: #8ad4be; }
+body.theme-pastel-lavender { --kawaii-bar: #bfa9ec; }
+body.theme-pastel-peach    { --kawaii-bar: #f5b393; }
+body.theme-pastel-lemon    { --kawaii-bar: #f2ca70; }
