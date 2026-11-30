@@ -46,28 +46,11 @@ html, body {
 
 body {
   font-family: var(--font-family);
-  background-color: #e8f5e9;
-  background-image: 
-    linear-gradient(45deg, rgba(200, 230, 201, 0.4) 25%, transparent 25%), 
-    linear-gradient(-45deg, rgba(200, 230, 201, 0.4) 25%, transparent 25%), 
-    linear-gradient(45deg, transparent 75%, rgba(200, 230, 201, 0.4) 75%), 
-    linear-gradient(-45deg, transparent 75%, rgba(200, 230, 201, 0.4) 75%);
-  background-size: 80px 80px;
-  background-position: 0 0, 0 40px, 40px -40px, -40px 0px;
-  animation: moveBodyBgPattern 20s linear infinite;
+  background-color: #fffaf2;
   color: var(--txt-color);
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-@keyframes moveBodyBgPattern {
-  0% {
-    background-position: 0 0, 0 40px, 40px -40px, -40px 0px;
-  }
-  100% {
-    background-position: 800px -800px, 800px -760px, 840px -840px, 760px -800px;
-  }
 }
 
 /* App Outer Container - Expanded 100vw x 100vh Transparent Overlay */
@@ -264,25 +247,9 @@ body {
   align-items: center;
   justify-content: space-between;
   background-color: transparent;
-  background-image: 
-    linear-gradient(45deg, #c8e6c9 25%, transparent 25%), 
-    linear-gradient(-45deg, #c8e6c9 25%, transparent 25%), 
-    linear-gradient(45deg, transparent 75%, #c8e6c9 75%), 
-    linear-gradient(-45deg, transparent 75%, #c8e6c9 75%);
-  background-size: 80px 80px;
-  background-position: 0 0, 0 40px, 40px -40px, -40px 0px;
-  animation: moveBgPattern 16s linear infinite;
+  background-image: none;
   text-align: center;
   padding: 16px 32px;
-}
-
-@keyframes moveBgPattern {
-  0% {
-    background-position: 0 0, 0 40px, 40px -40px, -40px 0px;
-  }
-  100% {
-    background-position: 800px -800px, 800px -760px, 840px -840px, 760px -800px;
-  }
 }
 
 .title-hero {
