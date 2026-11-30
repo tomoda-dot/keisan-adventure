@@ -558,14 +558,14 @@
 
       let maxTarget = 10;
       let neededParts = [];
-      let totalChoices = 4;
+      let totalChoices = 6;
 
       if (diff === 'easy') {
         maxTarget = 10;
         leftVal = randInt(4, 10);
         rightBaseVal = randInt(1, leftVal - 1);
         neededParts = [leftVal - rightBaseVal];
-        totalChoices = 4;
+        totalChoices = 6;
       } else if (diff === 'normal') {
         maxTarget = 20;
         leftVal = randInt(8, 20);
@@ -577,7 +577,7 @@
         } else {
           neededParts = [need];
         }
-        totalChoices = 5;
+        totalChoices = 7;
       } else {
         maxTarget = 50;
         leftVal = randInt(18, 50);
@@ -591,7 +591,7 @@
         } else {
           neededParts = [p1, rem];
         }
-        totalChoices = 6;
+        totalChoices = 8;
       }
 
       const opts = neededParts.slice();
